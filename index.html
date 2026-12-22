@@ -133,11 +133,17 @@ svg{display:block}
 #sc-start{flex-direction:column;align-items:flex-end;justify-content:center;padding-inline:0;background:linear-gradient(to left,rgba(20,34,70,.5),rgba(20,34,70,0) 56%)}
 #sc-start .in{margin-left:0;margin-right:0;width:min(62cqw,105cqh);align-self:flex-start;padding-inline:calc(5cqw + var(--sar)) 0;display:flex;flex-direction:column;align-items:center}
 #sc-start h1{margin:0;font:400 clamp(34px,min(18.5cqh,9.6cqw),165px)/.95 Lalezar,Cairo,sans-serif;text-align:center;background:linear-gradient(#fff6c4 18%,#ffc93c 52%,#e8800e 84%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .018em 0 #5a2606) drop-shadow(.018em 0 0 #5a2606) drop-shadow(-.018em 0 0 #5a2606) drop-shadow(0 -.018em 0 #5a2606) drop-shadow(0 .05em 0 #5a2606) drop-shadow(0 .06em .06em rgba(10,5,0,.5));padding:.06em .1em .1em;white-space:nowrap}
-#sc-start p{margin:1cqh 0 3.4cqh;font-size:clamp(14px,4.3cqh,34px);font-weight:900;text-align:center;-webkit-text-stroke:.17em #1f2f55;paint-order:stroke fill;text-wrap:balance;line-height:1.4}
+#sc-start p{margin:.6cqh 0 2.4cqh;font-size:clamp(14px,4.3cqh,34px);font-weight:900;text-align:center;-webkit-text-stroke:.17em #1f2f55;paint-order:stroke fill;text-wrap:balance;line-height:1.4}
 #sc-start .btn.go{font-size:clamp(22px,8.4cqh,66px);padding:1.4cqh 11cqh 1.9cqh;animation:call 2.2s infinite}
 @keyframes call{50%{transform:scale(1.04)}}
 .row{display:flex;gap:2cqh;justify-content:center;flex-wrap:wrap}
-#sc-start .row{margin-top:3.6cqh}
+#sc-start .row{margin-top:3cqh}
+#levels{display:flex;gap:.9cqh;margin-bottom:3cqh;padding:.8cqh;border-radius:2.6cqh;background:#3a1c08b8;border:.35cqh solid #6d3a11}
+#levels button{font:900 clamp(14px,4cqh,30px)/1.2 Cairo,Tahoma,sans-serif;color:#ffe6b0;background:none;border:0;border-radius:1.9cqh;padding:1cqh 3.4cqh 1.2cqh;min-height:40px;min-width:13cqh;cursor:pointer}
+#levels button[aria-pressed=true]{color:#fffdf2;-webkit-text-stroke:.13em rgba(50,20,0,.75);paint-order:stroke fill;background:linear-gradient(#f2bd6e,#cf863a 55%,#b06a26);box-shadow:0 .5cqh 0 #6b3b12,inset 0 .4cqh 0 #ffe7b8}
+#levels [data-d=easy][aria-pressed=true]{background:linear-gradient(#9df06c,#3fb93a 52%,#21892c)}
+#levels [data-d=hard][aria-pressed=true]{background:linear-gradient(#ff9a84,#dc4a38 55%,#a92a1e)}
+#levels button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2cqh;max-width:150cqh}
 .how div{background:#fff1cfe8;color:#3a1c08;border-radius:2cqh;padding:1.8cqh 1.8cqh 2cqh;text-align:center;font-size:clamp(11.5px,3.05cqh,24px);line-height:1.5;box-shadow:inset 0 0 0 .3cqh #c98f46}
 .how svg{height:13cqh;width:auto;max-width:100%;margin:0 auto 1cqh}
@@ -183,11 +189,11 @@ svg{display:block}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe48a,#ffb52a);border-radius:8px;transition:width .2s}
 #fatal{background:#3a1c08;z-index:9}#fatal p{max-width:34em;margin:0;font-size:18px}
 </style>
-<section class="screen" id="sc-start"><div class="in"><h1>جاوب أو ياكلونك!</h1><p>اعبر الممرات، راوغ الوحوش، وادخل بوابة الإجابة الصحيحة</p><button class="btn go" data-act="start" data-focus>ابدأ</button><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="bank">بنك الأسئلة</button></div></div></section>
+<section class="screen" id="sc-start"><div class="in"><h1>جاوب أو ياكلونك!</h1><p>اعبر الممرات، راوغ الوحوش، وادخل بوابة الإجابة الصحيحة</p><div id="levels" role="group" aria-label="مستوى الصعوبة"><button data-act="diff" data-d="easy">سهل</button><button data-act="diff" data-d="medium">متوسط</button><button data-act="diff" data-d="hard">صعب</button></div><button class="btn go" data-act="start" data-focus>ابدأ</button><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="bank">بنك الأسئلة</button></div></div></section>
 <section class="screen dim" id="sc-help"><div class="panel"><h2>طريقة اللعب</h2><div class="how">
 <div><svg viewBox="0 0 120 80"><g fill="#d9a75c" stroke="#5a3110" stroke-width="3"><rect x="43" y="6" width="32" height="30" rx="7"/><rect x="7" y="42" width="32" height="30" rx="7"/><rect x="43" y="42" width="32" height="30" rx="7"/><rect x="79" y="42" width="32" height="30" rx="7"/></g><g fill="#5a3110"><path d="M59 14l8 12H51zM59 64l8-12H51zM15 57l12-8v16zM103 57l-12-8v16z"/></g></svg><b>تحرّك</b>الأسهم أو WASD، أو عصا التحكم باللمس. استمر بالضغط لتركض.</div>
 <div><svg viewBox="0 0 120 80"><path d="M8 78V20h26v58zM86 78V20h26v58zM2 6h116v18H2z" fill="#d9a75c" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M36 78V26h48v52z" fill="#47d765"/><path d="M46 52l10 10 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>أجب</b>ادخل بوابة الإجابة الصحيحة. الإجابة الخاطئة تهبط بك في الحفرة!</div>
-<div><svg viewBox="0 0 120 80"><path d="M22 34C4 26 6 6 20 4c-4 12 4 18 16 20M98 34c18-8 16-28 2-30 4 12-4 18-16 20" fill="#ffd36a" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M24 40c0-18 16-26 36-26s36 8 36 26c0 22-14 36-36 36S24 62 24 40z" fill="#9348bf" stroke="#3c1460" stroke-width="3"/><path d="M36 32l16 8-14 6zM84 32l-16 8 14 6z" fill="#ffd040"/><path d="M40 56h40l-6 10-5-7-5 9-4-8-4 8-5-9-5 7z" fill="#fff" stroke="#3c1460" stroke-width="2"/></svg><b>احذر الوحوش</b>تطاردك إذا اقتربت من منطقتها. كل اصطدام يفقدك قلبًا.</div>
+<div><svg viewBox="0 0 120 80"><path d="M22 34C4 26 6 6 20 4c-4 12 4 18 16 20M98 34c18-8 16-28 2-30 4 12-4 18-16 20" fill="#ffd36a" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M24 40c0-18 16-26 36-26s36 8 36 26c0 22-14 36-36 36S24 62 24 40z" fill="#9348bf" stroke="#3c1460" stroke-width="3"/><path d="M36 32l16 8-14 6zM84 32l-16 8 14 6z" fill="#ffd040"/><path d="M40 56h40l-6 10-5-7-5 9-4-8-4 8-5-9-5 7z" fill="#fff" stroke="#3c1460" stroke-width="2"/></svg><b>احذر الوحوش</b>تتجول في كل الممرات. إذا رأتك لاحقتك حتى تمسك بك أو تدخل بوابة إجابة!</div>
 <div><svg viewBox="0 0 120 80"><path d="M30 78V40a30 30 0 0 1 60 0v38z" fill="#93a5b8" stroke="#39495c" stroke-width="3"/><path d="M41 78V41a19 19 0 0 1 38 0v37z" fill="#1467ff"/><path d="M60 50c5-5 11 0 9 6s-14 8-18 0 2-19 12-18" fill="none" stroke="#9fe8ff" stroke-width="4" stroke-linecap="round"/></svg><b>البوابة الزرقاء</b>تنقلك فورًا إلى الزاوية المقابلة، وهي أفضل مهرب.</div></div>
 <div class="row" style="margin-top:3cqh"><button class="btn" data-act="back" data-focus>فهمت</button></div></div></section>
 <section class="screen dim" id="sc-pause"><div class="panel"><h2>استراحة</h2><div class="col"><button class="btn go" data-act="resume" data-focus>متابعة</button><div class="volrow"><label for="vol1">الصوت</label><input class="vol" id="vol1" type="range" min="0" max="100"><button class="btn s mutelabel" data-act="mute">كتم الصوت</button></div><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="again">إعادة اللعب</button><button class="btn s" data-act="menu">الشاشة الرئيسية</button></div></div></div></section>
@@ -4165,13 +4171,13 @@ const MAP = (() => {
   const RAD = 1.02, open = i => i >= 0 && clear[i] >= RAD;
   const NB = [[1, 0, 10], [-1, 0, 10], [0, 1, 10], [0, -1, 10], [1, 1, 14], [1, -1, 14], [-1, 1, 14], [-1, -1, 14]];
   /* حقل مسافات من نقطة هدف (Dijkstra بسلال) مع تفضيل منتصف الممر */
-  function field(x, z, out = new Uint16Array(N), max = 65535) {
+  function field(x, z, out = new Uint16Array(N), max = 65535, extra = null) { // extra: كلفة إضافية لكل خلية (لتفريق المطاردين)
     out.fill(65535); const B = []; const push = (i, d) => { if (d < out[i] && d < max) { out[i] = d; (B[d] ||= []).push(i); } };
     let s = cell(x, z);
     if (open(s)) push(s, 0); else for (let r = 1; r < 7 && !B.length; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const i = cell(x + a * CS, z + b * CS); if (open(i)) push(i, Math.round(Math.hypot(a, b) * 10)); }
     for (let d = 0; d < B.length; d++) if (B[d]) for (const i of B[d]) {
       if (out[i] !== d) continue; const ix = i % W;
-      for (const [a, b, c] of NB) { const nx = ix + a; if (nx < 0 || nx >= W) continue; const j = i + a + b * W; if (j < 0 || j >= N || !open(j) || (a && b && (!open(i + a) || !open(i + b * W)))) continue; push(j, d + c + (clear[j] < 1.5 ? 6 : 0)); }
+      for (const [a, b, c] of NB) { const nx = ix + a; if (nx < 0 || nx >= W) continue; const j = i + a + b * W; if (j < 0 || j >= N || !open(j) || (a && b && (!open(i + a) || !open(i + b * W)))) continue; push(j, d + c + (clear[j] < 1.5 ? 6 : 0) + (extra ? extra[j] : 0)); }
     }
     return out;
   }
@@ -4182,7 +4188,17 @@ const MAP = (() => {
     for (let k = 0; k < steps; k++) { let b = i, bd = f[i]; const ix = i % W; for (const [a, c] of NB) { if (ix + a < 0 || ix + a >= W) continue; const j = i + a + c * W; if (j < 0 || j >= N || !open(j) || (a && c && (!open(i + a) || !open(i + c * W)))) continue; if (f[j] < bd) { bd = f[j]; b = j; } } if (b === i) break; i = b; }
     return { x: cx(i), z: cz(i), d: f[i] };
   }
-  return { T, DOOR, rooms, walls, beds, portals, start, boxes, collide, doorBlocks, field, descend, nearestOpen, cell, open, clear, inRoom, W, H, N, cx, cz };
+  /* خط النظر: هل يوجد جدار بين نقطتين؟ (الأحواض منخفضة ولا تحجب) */
+  const tall = boxes.filter(b => !b.bed);
+  function sees(ax, az, bx, bz) {
+    const dx = bx - ax, dz = bz - az;
+    for (const b of tall) { let t0 = 0, t1 = 1; if (Math.abs(dx) < 1e-6) { if (ax < b.x0 || ax > b.x1) continue; } else { let p = (b.x0 - ax) / dx, q = (b.x1 - ax) / dx; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); } if (Math.abs(dz) < 1e-6) { if (az < b.z0 || az > b.z1) continue; } else { let p = (b.z0 - az) / dz, q = (b.z1 - az) / dz; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); } if (t0 <= t1) return false; }
+    return true;
+  }
+  /* نقاط التجول: موزعة تلقائيًا على كل ممرات المتاهة */
+  const nodes = [];
+  { const c = []; for (let i = 0; i < N; i++) if (clear[i] >= 1.25) c.push(i); let cur = c.reduce((a, b) => cx(b) + cz(b) < cx(a) + cz(a) ? b : a); const d = new Map(c.map(i => [i, 1e9])); while (true) { nodes.push({ x: cx(cur), z: cz(cur), f: field(cx(cur), cz(cur)), t: 0 }); const f = nodes[nodes.length - 1].f; let best = -1, bd = 52; for (const i of c) { const v = Math.min(d.get(i), f[i]); d.set(i, v); if (v > bd) { bd = v; best = i; } } if (best < 0) break; cur = best; } }
+  return { sees, nodes, T, DOOR, rooms, walls, beds, portals, start, boxes, collide, doorBlocks, field, descend, nearestOpen, cell, open, clear, inRoom, W, H, N, cx, cz };
 })();
 </script>
 <script>
@@ -4233,41 +4249,69 @@ class Hero {
 }
 
 const MONSTERS = {
-  purple: { name: 'بنفسجي', zone: [-24.5, -14.5, -1, -4.6], home: [-9.6, -10], pts: [[-9.6, -10.6], [-15.4, -11.4], [-19, -10.4], [-15.6, -5.8], [-8.2, -7.6], [-3, -7.6]], walk: 1.45, chase: 4.3, swing: .42, stride: 2.4, scale: 1.32, weight: 1, rim: '#d9a8ff' },
-  dragon: { name: 'أخضر', zone: [1, -14.5, 24.5, -4.6], home: [15.6, -10.8], pts: [[15.6, -11], [8.3, -9.8], [19, -10], [15.6, -6], [3, -7.6], [8.2, -5.6], [22.6, -5.8]], walk: 1.75, chase: 4.6, swing: .5, stride: 2.2, scale: 1.32, weight: .7, rim: '#d0ffa0' },
-  fire: { name: 'ناري', zone: [7, -3.5, 24.5, 12.6], home: [14.6, 6.9], pts: [[14.6, 6.9], [8.3, 2], [21.6, 6.8], [14.8, 10.8], [21, 10.9], [22.6, 1], [8.4, 6.6]], walk: 1.6, chase: 4.4, swing: .44, stride: 2.3, scale: 1.32, weight: .9, rim: '#ffb060' },
-  blue: { name: 'أزرق', zone: [-24.5, 5.2, 4, 16.6], home: [-15.6, 13.6], pts: [[-15.6, 14.6], [-18.6, 12], [-15.5, 7], [-8.4, 6.8], [-8, 15], [2, 15], [-22.6, 6.8]], walk: 2.0, chase: 4.9, swing: .56, stride: 2.1, scale: 1.32, weight: .45, rim: '#c8f2ff' }
+  purple: { name: 'بنفسجي', pace: 0.94, home: [-9.6, -10], swing: .42, stride: 2.4, scale: 1.32, weight: 1, rim: '#d9a8ff' },
+  dragon: { name: 'أخضر', pace: 1, home: [15.6, -10.8], swing: .5, stride: 2.2, scale: 1.32, weight: .7, rim: '#d0ffa0' },
+  fire: { name: 'ناري', pace: 0.97, home: [14.6, 6.9], swing: .44, stride: 2.3, scale: 1.32, weight: .9, rim: '#ffb060' },
+  blue: { name: 'أزرق', pace: 1.05, home: [-15.6, 13.6], swing: .56, stride: 2.1, scale: 1.32, weight: .45, rim: '#c8f2ff' }
+};
+/* ===== مستويات الصعوبة =====
+   كل قيمة [بداية اللعبة، نهايتها]: تنتقل بينهما على مراحل يحددها عدد الأسئلة الكلي.
+   grace ثوانٍ لقراءة السؤال قبل أن تنتبه الوحوش، roam سرعة التجول، chase سرعة المطاردة (ركض اللاعب 6.7)، sight مدى الرؤية، cone زاوية الرؤية، hear السمع،
+   call مدى مناداة بقية الوحوش، react زمن الانتباه، flank ميل البقية للالتفاف من ممر آخر، hunt ميل التجول نحو اللاعب */
+const DIFFICULTY = {
+  easy: { name: 'سهل', grace: [4.5, 3.5], roam: [2.2, 2.9], chase: [3.7, 4.7], sight: [8, 12], cone: [.9, 1.2], hear: [1.5, 3], call: [0, 4], react: [1.1, .8], flank: [1, 4], hunt: [-.35, -.1] },
+  medium: { name: 'متوسط', grace: [3.2, 2.4], roam: [2.9, 3.8], chase: [4.8, 5.7], sight: [12, 19], cone: [1.2, 1.7], hear: [3, 6], call: [4, 11], react: [.7, .4], flank: [4, 9], hunt: [-.05, .2] },
+  hard: { name: 'صعب', grace: [2.2, 1.6], roam: [3.7, 4.7], chase: [5.6, 6.5], sight: [18, 32], cone: [1.7, 3.2], hear: [6, 11], call: [10, 24], react: [.35, .1], flank: [8, 16], hunt: [.25, .6] }
 };
 class Monster {
   constructor(scene, kind) {
     this.kind = kind; this.k = MONSTERS[kind]; this.c = Models.create(kind, { rough: kind === 'dragon' ? .55 : .7, bump: .4, rim: this.k.rim, glow: kind === 'fire' ? 1.25 : 1 }); scene.add(this.c.root); this.sil = addSilhouette(this.c, { purple: '#a050e0', dragon: '#50d050', fire: '#ff7020', blue: '#40b0ff' }[kind], .38);
-    this.r = 1.0; this.phase = Math.random() * 6; this.t = Math.random() * 20; this.fields = this.k.pts.map(p => MAP.field(p[0], p[1])); this.speed = 0; this.jaw = 0; this.lookY = 0; this.attack = 0; this.voice = 2 + Math.random() * 5; this.home();
+    this.r = 1.0; this.phase = Math.random() * 6; this.t = Math.random() * 20; this.chaseField = new Uint16Array(MAP.N); this.cost = new Uint8Array(MAP.N); this.speed = 0; this.jaw = 0; this.lookY = 0; this.attack = 0; this.voice = 2 + Math.random() * 5; this.home();
   }
-  home() { [this.x, this.z] = this.k.home; this.state = 'idle'; this.wait = 1 + Math.random() * 2; this.goal = 0; this.yaw = this.tyaw = Math.random() * 6; this.cool = 0; this.chaseT = 0; this.speed = 0; this.attack = 0; this.stuck = 0; }
-  inZone(x, z, m = 0) { const q = this.k.zone; return x > q[0] - m && x < q[2] + m && z > q[1] - m && z < q[3] + m; }
+  home(p) { [this.x, this.z] = p || this.k.home; this.state = 'roam'; this.goal = null; this.prev = null; this.yaw = this.tyaw = Math.random() * 6; this.speed = 0; this.attack = 0; this.stuck = 0; this.alert = 0; this.repath = 0; this.turn = 0; this.path = 99; }
+  /* التجول: يختار ممرًا لم يُزر منذ مدة، بعيدًا عن بقية الوحوش، ويفضّل المتابعة إلى الأمام */
+  pickGoal(G, away) {
+    const i = MAP.nearestOpen(this.x, this.z), T = World.time.value, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), hunt = G.state === 'menu' ? 0 : G.state === 'play' && G.safe <= 0 ? G.ai.hunt : -1.2; let best = null, bs = -1e9;
+    for (const n of MAP.nodes) {
+      const d = n.f[i] / 10; if (n === this.goal || d < 4 || d > 24) continue; const s0 = MAP.descend(n.f, this.x, this.z, 4), dx = s0.x - this.x, dz = s0.z - this.z, l = Math.hypot(dx, dz) || 1, ahead = (dx * fx + dz * fz) / l; let s = Math.min(26, T - n.t) * .55 + ahead * (away ? -14 : 7) - Math.abs(d - 11) * .35 + Math.random() * 7;
+      for (const o of G.monsters) if (o !== this) { s -= Math.max(0, 11 - Math.hypot(o.x - n.x, o.z - n.z)) * .8; if (o.goal) s -= Math.max(0, 9 - Math.hypot(o.goal.x - n.x, o.goal.z - n.z)); }
+      if (hunt) s -= Math.hypot(G.hero.x - n.x, G.hero.z - n.z) * hunt; if (s > bs) { bs = s; best = n; }
+    }
+    this.goal = best || MAP.nodes[Math.random() * MAP.nodes.length | 0]; this.goal.t = T;
+  }
+  senses(G, d) { // رؤية مباشرة بلا جدار بينهما، أو سماع خطوات قريبة
+    const h = G.hero, a = G.ai; if (d < a.sight) { const off = Math.abs(angDiff(this.yaw, Math.atan2(h.x - this.x, h.z - this.z))); if ((off < a.cone || d < 5) && MAP.sees(this.x, this.z, h.x, h.z)) return true; } return this.path < a.hear * (h.speed > 4 ? 1 : .55);
+  }
+  spot(G, d, loud) { this.state = 'chase'; this.alert = G.ai.react; this.repath = 0; this.goal = null; if (loud) { Sound.roar(this.kind, this.x, d, .9); this.voice = 2.4 + Math.random() * 3; } this.jaw = 1; }
+  /* مسار المطاردة: الأقرب يلاحق مباشرة، والبقية يتجنبون ممره فيأتون من جهة أخرى ويحاصرون اللاعب */
+  planChase(G) {
+    const h = G.hero, lead = G.monsters.filter(o => o !== this && o.state === 'chase' && o.path + (o.rank < this.rank ? -2.5 : 2.5) < this.path); this.rank = lead.length; if (!lead.length || !G.ai.flank) { this.field = G.heroField; return; }
+    const c = this.cost.fill(0), p = G.ai.flank; for (const o of lead) { let x = o.x, z = o.z; for (let k = 0; k < 60; k++) { if (Math.hypot(x - h.x, z - h.z) < 3) break; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const i = MAP.cell(x + a * .5, z + b * .5); if (i >= 0) c[i] = p; } const s = MAP.descend(o.field || G.heroField, x, z, 2); if (!s || (s.x === x && s.z === z)) break; x = s.x; z = s.z; } }
+    this.field = MAP.field(h.x, h.z, this.chaseField, 4000, c);
+  }
   think(dt, G) {
-    const h = G.hero, active = G.state === 'play' && G.safe <= 0, d = Math.hypot(h.x - this.x, h.z - this.z); this.dist = d; this.cool = Math.max(0, this.cool - dt); let sp = 0, tgt = null;
-    const path = G.heroField[MAP.nearestOpen(this.x, this.z)] / 10;
-    if (this.state !== 'chase' && active && !this.cool && d < 7.5 && path < 10 && this.inZone(h.x, h.z)) { this.state = 'chase'; this.chaseT = 0; this.alert = .45; Sound.roar(this.kind, this.x, d, .9); this.jaw = 1; G.onAlert(this); }
+    const h = G.hero, playing = G.state === 'play' || G.state === 'teleport', d = Math.hypot(h.x - this.x, h.z - this.z); this.dist = d; let sp = 0, tgt = null; this.path = Math.min(99, G.heroField[MAP.nearestOpen(this.x, this.z)] / 10); this.turn = Math.max(0, this.turn - dt);
+    if (!playing && this.state === 'chase') { this.state = 'roam'; this.goal = null; } // لا تنتهي المطاردة إلا بالإمساك باللاعب أو دخوله بوابة إجابة
+    if (this.state === 'roam' && G.state === 'play' && G.safe <= 0 && this.senses(G, d)) { this.spot(G, d, true); for (const o of G.monsters) if (o.state === 'roam' && Math.hypot(o.x - this.x, o.z - this.z) < G.ai.call) o.spot(G, Math.hypot(h.x - o.x, h.z - o.z), false); }
     if (this.state === 'chase') {
-      this.chaseT += dt; this.alert = Math.max(0, this.alert - dt);
-      if (!active || this.chaseT > 8 || path > 14 || !this.inZone(h.x, h.z, 1) || !this.inZone(this.x, this.z, 1.2)) { this.state = 'walk'; this.cool = active ? 2.6 : .8; this.goal = this.nearGoal(); }
-      else if (!this.alert) { sp = this.k.chase * G.monsterSpeed; tgt = d < 2.6 && path < 3.6 ? { x: h.x, z: h.z } : MAP.descend(G.heroField, this.x, this.z, 4); } else this.tyaw = Math.atan2(h.x - this.x, h.z - this.z);
-    } else if (this.state === 'idle') { this.wait -= dt; if (this.wait <= 0) { this.state = 'walk'; let g; do g = Math.floor(Math.random() * this.fields.length); while (g === this.goal); this.goal = g; } }
-    else { const s = MAP.descend(this.fields[this.goal], this.x, this.z, 4); if (!s || this.fields[this.goal][MAP.nearestOpen(this.x, this.z)] < 14) { this.state = 'idle'; this.wait = 1.2 + Math.random() * 2.6; } else { tgt = s; sp = this.k.walk * (this.inZone(this.x, this.z, 1) ? 1 : 1.6); } }
-    if (tgt) { const a = Math.atan2(tgt.x - this.x, tgt.z - this.z); this.tyaw = a; const off = Math.abs(angDiff(this.yaw, a)); sp *= clamp(1.35 - off * .75, .12, 1); }
-    this.speed = damp(this.speed, sp, sp > this.speed ? 5 : 9, dt); this.yaw += clamp(angDiff(this.yaw, this.tyaw) * 8, -4.6, 4.6) * dt;
-    if (this.speed > .02) {
-      const px = this.x, pz = this.z; if (tgt) { const dx = tgt.x - this.x, dz = tgt.z - this.z, l = Math.hypot(dx, dz) || 1, st = Math.min(l, this.speed * dt); this.x += dx / l * st; this.z += dz / l * st; }
-      for (const o of G.monsters) if (o !== this) { const dx = this.x - o.x, dz = this.z - o.z, l = Math.hypot(dx, dz); if (l < 2.4 && l > .01) { const k = (2.4 - l) * .5 * Math.min(1, dt * 8); this.x += dx / l * k; this.z += dz / l * k; } }
-      MAP.collide(this, this.r, MAP.doorBlocks); const ux = tgt ? tgt.x - this.x : 0, uz = tgt ? tgt.z - this.z : 0, ul = Math.hypot(ux, uz) || 1; // الرأس لا يدخل الجدار، دون أن يعيق التقدم
-      for (const [k, r] of [[1.2, .45], [-1, .45]]) { const n = { x: this.x + Math.sin(this.yaw) * k, z: this.z + Math.cos(this.yaw) * k }, nx = n.x, nz = n.z; if (MAP.collide(n, r, MAP.doorBlocks)) { let dx = (n.x - nx) * .7, dz = (n.z - nz) * .7; const back = Math.min(0, (dx * ux + dz * uz) / ul); dx -= ux / ul * back; dz -= uz / ul * back; this.x += dx; this.z += dz; } }
-      MAP.collide(this, this.r, MAP.doorBlocks); const mv = Math.hypot(this.x - px, this.z - pz); this.moved = mv; this.stuck = mv < this.speed * dt * .15 ? this.stuck + dt : 0; if (this.stuck > 1.6 && this.state === 'walk') { this.state = 'idle'; this.wait = .6; this.stuck = 0; }
-    } else this.moved = 0;
+      this.alert -= dt; this.repath -= dt; if (this.repath <= 0) { this.repath = .3 + Math.random() * .08; this.planChase(G); }
+      sp = Math.min(G.ai.cap, G.ai.chase * this.k.pace) * (this.alert > 0 ? .35 : 1); tgt = d < 2.8 && this.path < 3.8 ? { x: h.x, z: h.z } : MAP.descend(this.field, this.x, this.z, 4);
+    } else {
+      if (!this.goal || this.goal.f[MAP.nearestOpen(this.x, this.z)] < 26) this.pickGoal(G);
+      if (!this.turn && this.path < 9 && G.state !== 'menu' && (G.state !== 'play' || G.safe > 0) && Math.abs(angDiff(this.yaw, Math.atan2(h.x - this.x, h.z - this.z))) < 1.5) { this.pickGoal(G, true); this.turn = 1.2; } // مهلة القراءة: لا يقترب من اللاعب قبل انتهائها
+      if (!this.turn) for (const o of G.monsters) if (o !== this && Math.hypot(o.x - this.x, o.z - this.z) < 5) { const a = Math.atan2(o.x - this.x, o.z - this.z); if (Math.abs(angDiff(this.yaw, a)) < .8 && Math.abs(angDiff(o.yaw, this.yaw)) > 1.9) { this.pickGoal(G, true); this.turn = 2; break; } } // تقابلا في ممر: يغيّر أحدهما طريقه
+      tgt = MAP.descend(this.goal.f, this.x, this.z, 4); sp = G.ai.roam * this.k.pace;
+    }
+    if (tgt) { const dx = tgt.x - this.x, dz = tgt.z - this.z; if (dx * dx + dz * dz > .01) this.tyaw = Math.atan2(dx, dz); sp *= clamp(1.4 - Math.abs(angDiff(this.yaw, this.tyaw)) * .5, .3, 1); }
+    this.speed = damp(this.speed, sp, sp > this.speed ? 7 : 9, dt); this.yaw += clamp(angDiff(this.yaw, this.tyaw) * 10, -7.5, 7.5) * dt;
+    const px = this.x, pz = this.z; if (tgt) { const dx = tgt.x - this.x, dz = tgt.z - this.z, l = Math.hypot(dx, dz) || 1, st = Math.min(l, this.speed * dt); this.x += dx / l * st; this.z += dz / l * st; }
+    for (const o of G.monsters) if (o !== this) { const dx = this.x - o.x, dz = this.z - o.z, l = Math.hypot(dx, dz); if (l < 2.7 && l > .01 && Math.abs(angDiff(this.yaw, o.yaw)) < 1.6 && dx * Math.sin(o.yaw) + dz * Math.cos(o.yaw) < 0) { const k = (2.7 - l) * Math.min(1, dt * 5); this.x += dx / l * k; this.z += dz / l * k; } } // المتأخر يترك مسافة خلف المتقدم
+    MAP.collide(this, this.r, MAP.doorBlocks); const ux = tgt ? tgt.x - this.x : 0, uz = tgt ? tgt.z - this.z : 0, ul = Math.hypot(ux, uz) || 1; // الرأس لا يدخل الجدار، دون أن يعيق التقدم
+    for (const [k, r] of [[1.2, .45], [-1, .45]]) { const n = { x: this.x + Math.sin(this.yaw) * k, z: this.z + Math.cos(this.yaw) * k }, nx = n.x, nz = n.z; if (MAP.collide(n, r, MAP.doorBlocks)) { let dx = (n.x - nx) * .7, dz = (n.z - nz) * .7; const back = Math.min(0, (dx * ux + dz * uz) / ul); dx -= ux / ul * back; dz -= uz / ul * back; this.x += dx; this.z += dz; } }
+    MAP.collide(this, this.r, MAP.doorBlocks); const mv = Math.hypot(this.x - px, this.z - pz); this.moved = mv; this.stuck = mv < this.speed * dt * .15 ? this.stuck + dt : 0; if (this.stuck > .5 && this.state === 'roam') { this.pickGoal(G, true); this.stuck = 0; }
     // صوت دوري خاص بكل وحش
     this.voice -= dt; if (this.voice <= 0) { this.voice = (this.state === 'chase' ? 2.2 : 5.5) + Math.random() * 4; if (d < 17) { Sound.roar(this.kind, this.x, d, this.state === 'chase' ? .7 : .34); this.jaw = 1; } }
   }
-  nearGoal() { const i = MAP.nearestOpen(this.x, this.z); let b = 0; this.fields.forEach((f, k) => { if (f[i] < this.fields[b][i]) b = k; }); return b; }
   animate(dt, G) {
     const { b, rest, root } = this.c, S = Math.sin, C = Math.cos, t = this.t += dt, mv = clamp(this.speed / 1.2, 0, 1), run = clamp((this.speed - 2.2) / 2.2, 0, 1); this.phase += (this.moved || 0) / (this.k.stride * 1.18 * mixN(1, 1.35, run)) * Math.PI * 2; this.moved = 0; const ph = this.phase, A = mv * this.k.swing * mixN(1, 1.4, run), br = S(t * mixN(1.7, 4, run)), at = this.attack;
     const leg = (u, l, f, p, hind) => { const th = -S(p) * A, kn = Math.max(0, C(p)) * mv * mixN(.7, 1.05, run); b[u].rotation.x = th - at * (hind ? .1 : .9); b[l].rotation.x = kn + at * (hind ? 0 : .5); b[f].rotation.x = -(th + kn) * .7; };
@@ -4691,7 +4735,9 @@ const $ = s => document.querySelector(s), PITCH = 52 * Math.PI / 180, D2R = Math
 const Game = (() => {
   const LIVES = 10, START_COINS = 1000, WALK = 3.7, RUN = 6.7;
   const stage = $('#stage'), canvas = $('#view'); let renderer, camera, rot = false, vw = 1, vh = 1;
-  const G = { state: 'boot', prev: '', lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, order: [], slots: [0, 1, 2, 3], safe: 0, heroField: new Uint16Array(MAP.N), monsters: [], hero: null, zoom: 1, paused: false, get monsterSpeed() { return Math.min(1.22, 1 + (this.level - 1) * .055); }, get level() { return 1 + Math.floor(this.correct / 3); }, get q() { return this.order[this.qi]; }, onAlert() {} };
+  const G = { state: 'boot', prev: '', lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, order: [], slots: [0, 1, 2, 3], safe: 0, heroField: new Uint16Array(MAP.N), monsters: [], hero: null, zoom: 1, paused: false, diff: 'medium', ai: null, phases: 1, get phaseLen() { return Math.max(1, Math.ceil(this.order.length / 5)); }, get level() { return 1 + Math.floor(this.qi / this.phaseLen); }, get q() { return this.order[this.qi]; } };
+  /* قوة الوحوش في المرحلة الحالية: تُقسم الأسئلة إلى خمس مراحل كحد أقصى، وتزيد القوة مع كل مرحلة */
+  function tuneAI() { G.phases = Math.max(1, Math.ceil(G.order.length / G.phaseLen)); const p = G.phases > 1 ? clamp((G.level - 1) / (G.phases - 1), 0, 1) : 0, o = { cap: 6.55 }; for (const [k, v] of Object.entries(DIFFICULTY[G.diff])) if (Array.isArray(v)) o[k] = mixN(v[0], v[1], p); o.flank = Math.round(o.flank); G.ai = o; }
   const wait = s => ({ s }), rnd = (a, b) => a + Math.random() * (b - a), ease = t => t * t * (3 - 2 * t);
 
   /* ---------- مشاهد متسلسلة (coroutines) تتوقف مع الإيقاف المؤقت ---------- */
@@ -4762,12 +4808,15 @@ const Game = (() => {
   function* teleport(a, b) {
     const h = G.hero; G.state = 'teleport'; h.speed = 0; Sound.teleport(); swirl(h.x, h.z); World.portals[a.i].u.uPow.value = 2; World.portals[b.i].u.uPow.value = 2; const x0 = h.x, z0 = h.z;
     yield* tween(.42, t => { h.scale = 1 - ease(t); h.tyaw += .35; h.yaw = h.tyaw; h.y = t * .8; h.x = mixN(x0, a.x, t); h.z = mixN(z0, a.z + .35, t); h.c.u.uFlash.value = t * .85; h.c.u.uFlashC.value.set('#5fd0ff'); });
-    clearNear(b.outX, b.outZ, 6); h.x = b.x; h.z = b.z + .5; portalLock = b.i; camRate = 5.5; yield wait(.2); swirl(b.outX, b.outZ, 60);
+    h.x = b.x; h.z = b.z + .5; portalLock = b.i; camRate = 5.5; yield wait(.2); swirl(b.outX, b.outZ, 60);
     yield* tween(.45, t => { h.scale = ease(t); h.y = (1 - t) * .8; h.z = mixN(b.z + .5, b.outZ, ease(t)); h.c.u.uFlash.value = (1 - t) * .85; h.yaw = h.tyaw = (1 - ease(t)) * 7; });
-    h.y = 0; h.scale = 1; h.c.u.uFlash.value = 0; World.portals.forEach(p => p.u.uPow.value = 1); G.safe = 1.2; camRate = 3.2; G.state = 'play'; refreshField(true);
+    h.y = 0; h.scale = 1; h.c.u.uFlash.value = 0; World.portals.forEach(p => p.u.uPow.value = 1); G.safe = 1.6; camRate = 3.2; G.state = 'play'; refreshField(true);
   }
-  /* إبعاد أي وحش قريب من نقطة ظهور اللاعب حتى لا يخسر ظلمًا */
-  function clearNear(x, z, r) { for (const m of G.monsters) if (Math.hypot(m.x - x, m.z - z) < r) { let best = null, bd = -1; for (const p of m.k.pts) { const d = Math.hypot(p[0] - x, p[1] - z); if (d > bd) { bd = d; best = p; } } m.x = best[0]; m.z = best[1]; m.state = 'idle'; m.wait = 1.5; m.cool = 2; m.speed = 0; } }
+  /* انتشار الوحوش: أماكن بداية متباعدة تتغير كل مرة، بعيدة عن اللاعب */
+  function spreadMonsters() {
+    refreshField(true); const far = MAP.nodes.filter(n => G.heroField[MAP.nearestOpen(n.x, n.z)] > (G.diff === 'easy' ? 200 : G.diff === 'medium' ? 175 : 150)), used = [];
+    for (const m of G.monsters.slice().sort(() => Math.random() - .5)) { let best = far[0], bs = -1; for (const n of far) { const i = MAP.nearestOpen(n.x, n.z), s = Math.min(20, ...used.map(u => u.f[i] / 10)) + Math.random() * 5; if (!used.includes(n) && s > bs) { bs = s; best = n; } } used.push(best); m.home([best.x, best.z]); }
+  }
 
   /* ---------- الاصطدام بالوحش ---------- */
   function checkMonsters() { if (G.safe > 0) return; const h = G.hero; for (const m of G.monsters) { const fx = Math.sin(m.yaw) * .7, fz = Math.cos(m.yaw) * .7; if (Math.hypot(h.x - m.x - fx, h.z - m.z - fz) < 1.5 || Math.hypot(h.x - m.x + fx, h.z - m.z + fz) < 1.35) return void begin('hit', hitBy(m)); } }
@@ -4780,7 +4829,7 @@ const Game = (() => {
     yield wait(.95); yield* respawn(); G.state = 'play';
   }
   function loseLife() { G.lives = Math.max(0, G.lives - 1); Sound.heart(); UI.hud('heart'); }
-  function* respawn() { UI.wipe(true); yield wait(.42); const h = G.hero; h.place(MAP.start.x, MAP.start.z); G.monsters.forEach(m => m.home()); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); focus = null; portalLock = -1; Object.assign(cam, gameCam()); camRate = 3.2; G.safe = 2.6; h.blink = 2.2; keysHeldReset(); refreshField(true); UI.wipe(false); yield wait(.25); }
+  function* respawn() { UI.wipe(true); yield wait(.42); const h = G.hero; h.place(MAP.start.x, MAP.start.z); spreadMonsters(); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); focus = null; portalLock = -1; Object.assign(cam, gameCam()); camRate = 3.2; G.safe = Math.max(2.2, G.ai.grace); h.blink = 2.2; keysHeldReset(); refreshField(true); UI.wipe(false); yield wait(.25); }
   const keysHeldReset = () => { held = 0; };
 
   /* ---------- بوابات الإجابات ---------- */
@@ -4822,8 +4871,8 @@ const Game = (() => {
   const paintAnswers = () => World.rooms.forEach(r => r.setText(G.q.a[G.slots[r.id]], G.slotsWrong.has(r.id) ? 'wrong' : ''));
   function deal(first) { let s = [0, 1, 2, 3]; if (!first) { const old = G.slots.join(); do for (let i = 3; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [s[i], s[j]] = [s[j], s[i]]; } while (s.join() === old); } G.slots = s; G.slotsWrong = new Set(); paintAnswers(); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); scatterCoins(); }
   function* nextRound(first) {
-    const h = G.hero; UI.wipe(true); UI.board(false); yield wait(.45); deal(first); h.place(MAP.start.x, MAP.start.z); G.monsters.forEach(m => m.home()); portalLock = -1; focus = { x: 0, y: 0, z: fit.z, yaw: 0, pitch: PITCH, d: fit.d * 1.04 }; Object.assign(cam, focus, { d: fit.d * 1.2, pitch: PITCH - .12 }); camRate = 2.2; G.state = 'question'; UI.hud(); UI.wipe(false); yield wait(.15); Sound.question(); UI.board(true, G.q, G.qi + 1, G.order.length);
-    let t = 0; const need = first ? 2.6 : 2.0; while (t < need) { t += (yield) || .016; if (t > .9 && input()) break; } UI.dock(); focus = null; camRate = 3; G.safe = 1.8; refreshField(true); G.state = 'play';
+    const h = G.hero; UI.wipe(true); UI.board(false); yield wait(.45); deal(first); h.place(MAP.start.x, MAP.start.z); tuneAI(); spreadMonsters(); portalLock = -1; focus = { x: 0, y: 0, z: fit.z, yaw: 0, pitch: PITCH, d: fit.d * 1.04 }; Object.assign(cam, focus, { d: fit.d * 1.2, pitch: PITCH - .12 }); camRate = 2.2; G.state = 'question'; UI.hud(); UI.wipe(false); yield wait(.15); Sound.question(); UI.board(true, G.q, G.qi + 1, G.order.length);
+    let t = 0; const need = first ? 2.6 : 2.0; while (t < need) { t += (yield) || .016; if (t > .9 && input()) break; } UI.dock(); focus = null; camRate = 3; G.safe = G.ai.grace; refreshField(true); G.state = 'play'; if (G.qi && G.qi % G.phaseLen === 0) { UI.toast('الوحوش ازدادت قوة!', 'bad'); UI.hud('level'); }
   }
   function start() { Sound.init(); stopAll(); Object.assign(G, { lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, paused: false }); G.order = Bank.order(!G.played); G.played = true; G.t0 = World.time.value; Sound.suspend(false); UI.show(null); document.body.classList.add('playing'); G.state = 'question'; run(nextRound(G.order[0] === Bank.list[0])); }
   function gameOver() { G.state = 'over'; stopAll(); Sound.over(); UI.end(false); }
@@ -4840,7 +4889,7 @@ const Game = (() => {
   let fieldT = 0; function refreshField(now) { if (!now && (fieldT -= .016) > 0) return; fieldT = .2; MAP.field(G.hero.x, G.hero.z, G.heroField, 1800); }
   function step(dt) {
     stepSeqs(dt); if (G.state === 'play') { G.safe = Math.max(0, G.safe - dt); moveHero(dt); fieldT -= dt; if (fieldT <= 0) refreshField(true); checkPortals(); if (G.state === 'play') checkGates(); if (G.state === 'play') checkMonsters(); } else if (G.state !== 'enter') G.hero.speed = damp(G.hero.speed, 0, 12, dt);
-    const live = G.state === 'play' || G.state === 'menu' || G.state === 'enter' || G.state === 'teleport'; for (const m of G.monsters) { if (live) m.think(dt, G); else { m.speed = damp(m.speed, 0, 8, dt); m.yaw += angDiff(m.yaw, m.tyaw) * Math.min(1, dt * 8); } m.animate(dt, G); }
+    const live = G.state === 'play' || G.state === 'question' || G.state === 'menu' || G.state === 'enter' || G.state === 'teleport'; for (const m of G.monsters) { if (live) m.think(dt, G); else { m.speed = damp(m.speed, 0, 8, dt); m.yaw += angDiff(m.yaw, m.tyaw) * Math.min(1, dt * 8); } m.animate(dt, G); }
     G.hero.update(dt); updateCoins(dt); World.particles(dt); updateCam(dt); World.update(dt, camera);
     const h = G.hero; Sound.update(dt, { x: h.x, quiet: G.state === 'menu', edge: Math.min(25 - Math.abs(h.x), 17 - h.z) + 1, portal: Math.min(...MAP.portals.map(p => Math.hypot(p.x - h.x, p.z - h.z))), monsters: G.monsters });
   }
@@ -4860,11 +4909,11 @@ const Game = (() => {
     try {
       await Promise.race([Promise.all(['900 40px Cairo', '700 40px Cairo', '40px Lalezar'].map(f => document.fonts.load(f, 'أبج 123'))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
       await World.build(PITCH, p => UI.progress(p * .85)); World.envFrom(renderer); G.hero = new Hero(World.scene); G.hero.onStep = r => { Sound.step(r); const h = G.hero; if (r > .5) World.emit(2, () => ({ x: h.x + rnd(-.2, .2), y: .08, z: h.z + rnd(-.2, .2), vy: .5, s0: .16, s1: .55, t: .45, a: .3, r: .8, G: .66, b: .46 })); }; UI.progress(.9); await new Promise(r => setTimeout(r));
-      G.monsters = Object.keys(MONSTERS).map(k => new Monster(World.scene, k)); const small = Math.min(innerWidth, innerHeight) < 520; G.zoom = small ? 0 : 1; setQuality(matchMedia('(pointer:coarse)').matches ? 1 : 0); refreshField(true); menu(); Object.assign(cam, { x: 0, y: 0, z: 0, yaw: .8, pitch: .5, d: fit.d * .9 }); UI.progress(1); UI.ready(); requestAnimationFrame(frame);
+      G.order = Bank.order(true); tuneAI(); G.monsters = Object.keys(MONSTERS).map(k => new Monster(World.scene, k)); const small = Math.min(innerWidth, innerHeight) < 520; G.zoom = small ? 0 : 1; setQuality(matchMedia('(pointer:coarse)').matches ? 1 : 0); refreshField(true); menu(); Object.assign(cam, { x: 0, y: 0, z: 0, yaw: .8, pitch: .5, d: fit.d * .9 }); UI.progress(1); UI.ready(); requestAnimationFrame(frame);
     } catch (e) { UI.fatal(e); }
   }
   addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250)); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
-  return Object.assign(G, { boot, start, menu, pause, resize, step, input, cam, ZOOMS, render: () => renderer.render(World.scene, camera), info: () => renderer.info.render, coinsList: () => coins, portalLock: () => portalLock, setQuality, run, scatterCoins, getFit: () => fit, camera: () => camera, setFocus: f => { focus = f; } });
+  return Object.assign(G, { boot, start, menu, pause, resize, step, input, cam, ZOOMS, render: () => renderer.render(World.scene, camera), info: () => renderer.info.render, coinsList: () => coins, portalLock: () => portalLock, setQuality, run, tuneAI, spreadMonsters, scatterCoins, getFit: () => fit, camera: () => camera, setFocus: f => { focus = f; } });
 })();
 </script>
 <script>
@@ -4882,12 +4931,14 @@ const UI = (() => {
     fitBoard() { const t = $('#qtext'), b = $('#board'); if (!t.textContent) return; const H = $('#stage').clientHeight, big = b.classList.contains('big'); let s = big ? H * .085 : clamp(H * .05, 15, 40); const set = v => { t.style.fontSize = (s = v) + 'px'; }; set(s); if (big) { while (t.scrollHeight > H * .36 && s > 11) set(s - 1); return; } const pad = H * .023, low = Math.max(11.5, H * .036); while (t.scrollHeight - pad > s * 2 && s > low) set(s - 1); while (t.scrollHeight - pad > s * 3.2 && s > 11) set(s - .5); },
     toast(m, kind, sub = '') { const e = $('#toast'); e.className = ''; void e.offsetWidth; $('#toast b').textContent = m; $('#toast span').textContent = sub; e.className = 'on ' + kind; },
     flash(c) { const e = $('#flash'); e.className = ''; void e.offsetWidth; e.className = c; }, wipe(on) { $('#wipe').classList.toggle('on', on); },
-    end(win) { const best = Math.max(+store.get('best') || 0, Game.correct); store.set('best', best); $('#end-title').textContent = win ? 'أكملت المتاهة!' : 'انتهت الفرص'; $('#sc-end').classList.toggle('win', win); $('#end-sub').textContent = win ? 'أجبت عن كل الأسئلة بنجاح.' : 'خطوة جيدة، والمحاولة القادمة أقوى.'; $('#end-stats').innerHTML = [['إجابات صحيحة', Game.correct + ' / ' + Game.order.length], ['محاولات خاطئة', Game.wrong], ['اصطدام بالوحوش', Game.hits], ['العملات', Game.coins], ['المستوى', Game.level], ['أفضل نتيجة', best]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join(''); show('end'); },
+    end(win) { const bk = 'best-' + Game.diff, best = Math.max(+store.get(bk) || 0, Game.correct); store.set(bk, best); $('#end-title').textContent = win ? 'أكملت المتاهة!' : 'انتهت الفرص'; $('#sc-end').classList.toggle('win', win); $('#end-sub').textContent = win ? 'أجبت عن كل الأسئلة بنجاح.' : 'خطوة جيدة، والمحاولة القادمة أقوى.'; $('#end-stats').innerHTML = [['إجابات صحيحة', Game.correct + ' / ' + Game.order.length], ['محاولات خاطئة', Game.wrong], ['اصطدام بالوحوش', Game.hits], ['العملات', Game.coins], ['المستوى', DIFFICULTY[Game.diff].name], ['أفضل نتيجة', best]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join(''); show('end'); },
     escape() { if (cur === 'help' || cur === 'bank') return U.goBack(); if (cur === 'pause') return Game.pause(false); if (!cur) Game.pause(true); },
     goBack() { show(back || 'start'); back = null; }, mute() { Sound.setMuted(!Sound.muted); store.set('muted', Sound.muted ? 1 : ''); sync(); }, zoom() { Game.zoom = (Game.zoom + 1) % 3; store.set('zoom', Game.zoom); clearTimeout(zt); const e = $('#hint'); e.textContent = ['كاميرا قريبة', 'كاميرا متوسطة', 'المتاهة كاملة'][Game.zoom]; e.classList.add('on'); zt = setTimeout(() => e.classList.remove('on'), 1100); }
   };
   function sync() { document.body.classList.toggle('muted', Sound.muted || Sound.volume === 0); document.querySelectorAll('.vol').forEach(v => { v.value = Math.round(Sound.volume * 100); v.style.setProperty('--p', v.value + '%'); }); document.querySelectorAll('.mutelabel').forEach(e => e.textContent = Sound.muted ? 'تشغيل الصوت' : 'كتم الصوت'); }
+  const setDiff = d => { if (!DIFFICULTY[d]) d = 'medium'; Game.diff = d; store.set('diff', d); document.querySelectorAll('#levels button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.d === d); }); };
   const acts = {
+    diff: b => setDiff(b.dataset.d),
     start: () => Game.start(), again: () => Game.start(), resume: () => Game.pause(false), pause: () => Game.pause(!Game.paused), mute: () => U.mute(), zoom: () => U.zoom(), menu: () => { Sound.suspend(false); Game.menu(); },
     help: () => { back = cur; show('help'); }, back: () => U.goBack(), bank: () => { back = cur; openBank(); }, reload: () => location.reload(),
     full: async () => { try { const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) await (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const e = d.documentElement; await (e.requestFullscreen || e.webkitRequestFullscreen).call(e); try { await screen.orientation.lock('landscape'); } catch (_) {} } } catch (e) { const h = $('#hint'); h.textContent = 'ملء الشاشة غير متاح هنا'; h.classList.add('on'); setTimeout(() => h.classList.remove('on'), 1500); } },
@@ -4908,7 +4959,7 @@ const UI = (() => {
   $('#bank-form').addEventListener('submit', e => e.preventDefault());
   $('#io-file').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('#io-text').value = await f.text(); e.target.value = ''; });
   function doImport(replace) { const { ok, bad } = Bank.parse($('#io-text').value); if (!ok.length) return msg('لم أجد أسئلة مكتملة. راجع طريقة الكتابة في المثال.', 1); bank = replace ? ok : bank.concat(ok); sel = replace ? 0 : bank.length - ok.length; $('#io-text').value = ''; $('#bank-io').classList.remove('open'); drawBank(); msg(`أُضيفت الأسئلة المكتملة (${ok.length})${bad.length ? `، وتُركت الناقصة (${bad.length})` : ''}. اضغط «حفظ».`); }
-  U.init = () => { Sound.setVolume((store.get('vol') ?? 80) / 100); if (store.get('muted')) Sound.setMuted(true); sync(); };
+  U.init = () => { Sound.setVolume((store.get('vol') ?? 80) / 100); setDiff(store.get('diff')); if (store.get('muted')) Sound.setMuted(true); sync(); };
   return U;
 })();
 $('#board').addEventListener('transitionend', e => { if (e.propertyName === 'width') UI.fitBoard(); });

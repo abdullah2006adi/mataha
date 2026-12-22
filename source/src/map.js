@@ -73,13 +73,13 @@ const MAP = (() => {
   const RAD = 1.02, open = i => i >= 0 && clear[i] >= RAD;
   const NB = [[1, 0, 10], [-1, 0, 10], [0, 1, 10], [0, -1, 10], [1, 1, 14], [1, -1, 14], [-1, 1, 14], [-1, -1, 14]];
   /* حقل مسافات من نقطة هدف (Dijkstra بسلال) مع تفضيل منتصف الممر */
-  function field(x, z, out = new Uint16Array(N), max = 65535) {
+  function field(x, z, out = new Uint16Array(N), max = 65535, extra = null) { // extra: كلفة إضافية لكل خلية (لتفريق المطاردين)
     out.fill(65535); const B = []; const push = (i, d) => { if (d < out[i] && d < max) { out[i] = d; (B[d] ||= []).push(i); } };
     let s = cell(x, z);
     if (open(s)) push(s, 0); else for (let r = 1; r < 7 && !B.length; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const i = cell(x + a * CS, z + b * CS); if (open(i)) push(i, Math.round(Math.hypot(a, b) * 10)); }
     for (let d = 0; d < B.length; d++) if (B[d]) for (const i of B[d]) {
       if (out[i] !== d) continue; const ix = i % W;
-      for (const [a, b, c] of NB) { const nx = ix + a; if (nx < 0 || nx >= W) continue; const j = i + a + b * W; if (j < 0 || j >= N || !open(j) || (a && b && (!open(i + a) || !open(i + b * W)))) continue; push(j, d + c + (clear[j] < 1.5 ? 6 : 0)); }
+      for (const [a, b, c] of NB) { const nx = ix + a; if (nx < 0 || nx >= W) continue; const j = i + a + b * W; if (j < 0 || j >= N || !open(j) || (a && b && (!open(i + a) || !open(i + b * W)))) continue; push(j, d + c + (clear[j] < 1.5 ? 6 : 0) + (extra ? extra[j] : 0)); }
     }
     return out;
   }
@@ -90,5 +90,15 @@ const MAP = (() => {
     for (let k = 0; k < steps; k++) { let b = i, bd = f[i]; const ix = i % W; for (const [a, c] of NB) { if (ix + a < 0 || ix + a >= W) continue; const j = i + a + c * W; if (j < 0 || j >= N || !open(j) || (a && c && (!open(i + a) || !open(i + c * W)))) continue; if (f[j] < bd) { bd = f[j]; b = j; } } if (b === i) break; i = b; }
     return { x: cx(i), z: cz(i), d: f[i] };
   }
-  return { T, DOOR, rooms, walls, beds, portals, start, boxes, collide, doorBlocks, field, descend, nearestOpen, cell, open, clear, inRoom, W, H, N, cx, cz };
+  /* خط النظر: هل يوجد جدار بين نقطتين؟ (الأحواض منخفضة ولا تحجب) */
+  const tall = boxes.filter(b => !b.bed);
+  function sees(ax, az, bx, bz) {
+    const dx = bx - ax, dz = bz - az;
+    for (const b of tall) { let t0 = 0, t1 = 1; if (Math.abs(dx) < 1e-6) { if (ax < b.x0 || ax > b.x1) continue; } else { let p = (b.x0 - ax) / dx, q = (b.x1 - ax) / dx; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); } if (Math.abs(dz) < 1e-6) { if (az < b.z0 || az > b.z1) continue; } else { let p = (b.z0 - az) / dz, q = (b.z1 - az) / dz; if (p > q) [p, q] = [q, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, q); } if (t0 <= t1) return false; }
+    return true;
+  }
+  /* نقاط التجول: موزعة تلقائيًا على كل ممرات المتاهة */
+  const nodes = [];
+  { const c = []; for (let i = 0; i < N; i++) if (clear[i] >= 1.25) c.push(i); let cur = c.reduce((a, b) => cx(b) + cz(b) < cx(a) + cz(a) ? b : a); const d = new Map(c.map(i => [i, 1e9])); while (true) { nodes.push({ x: cx(cur), z: cz(cur), f: field(cx(cur), cz(cur)), t: 0 }); const f = nodes[nodes.length - 1].f; let best = -1, bd = 52; for (const i of c) { const v = Math.min(d.get(i), f[i]); d.set(i, v); if (v > bd) { bd = v; best = i; } } if (best < 0) break; cur = best; } }
+  return { sees, nodes, T, DOOR, rooms, walls, beds, portals, start, boxes, collide, doorBlocks, field, descend, nearestOpen, cell, open, clear, inRoom, W, H, N, cx, cz };
 })();

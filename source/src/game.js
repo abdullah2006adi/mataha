@@ -3,7 +3,9 @@ const $ = s => document.querySelector(s), PITCH = 52 * Math.PI / 180, D2R = Math
 const Game = (() => {
   const LIVES = 10, START_COINS = 1000, WALK = 3.7, RUN = 6.7;
   const stage = $('#stage'), canvas = $('#view'); let renderer, camera, rot = false, vw = 1, vh = 1;
-  const G = { state: 'boot', prev: '', lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, order: [], slots: [0, 1, 2, 3], safe: 0, heroField: new Uint16Array(MAP.N), monsters: [], hero: null, zoom: 1, paused: false, get monsterSpeed() { return Math.min(1.22, 1 + (this.level - 1) * .055); }, get level() { return 1 + Math.floor(this.correct / 3); }, get q() { return this.order[this.qi]; }, onAlert() {} };
+  const G = { state: 'boot', prev: '', lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, order: [], slots: [0, 1, 2, 3], safe: 0, heroField: new Uint16Array(MAP.N), monsters: [], hero: null, zoom: 1, paused: false, diff: 'medium', ai: null, phases: 1, get phaseLen() { return Math.max(1, Math.ceil(this.order.length / 5)); }, get level() { return 1 + Math.floor(this.qi / this.phaseLen); }, get q() { return this.order[this.qi]; } };
+  /* قوة الوحوش في المرحلة الحالية: تُقسم الأسئلة إلى خمس مراحل كحد أقصى، وتزيد القوة مع كل مرحلة */
+  function tuneAI() { G.phases = Math.max(1, Math.ceil(G.order.length / G.phaseLen)); const p = G.phases > 1 ? clamp((G.level - 1) / (G.phases - 1), 0, 1) : 0, o = { cap: 6.55 }; for (const [k, v] of Object.entries(DIFFICULTY[G.diff])) if (Array.isArray(v)) o[k] = mixN(v[0], v[1], p); o.flank = Math.round(o.flank); G.ai = o; }
   const wait = s => ({ s }), rnd = (a, b) => a + Math.random() * (b - a), ease = t => t * t * (3 - 2 * t);
 
   /* ---------- مشاهد متسلسلة (coroutines) تتوقف مع الإيقاف المؤقت ---------- */
@@ -74,12 +76,15 @@ const Game = (() => {
   function* teleport(a, b) {
     const h = G.hero; G.state = 'teleport'; h.speed = 0; Sound.teleport(); swirl(h.x, h.z); World.portals[a.i].u.uPow.value = 2; World.portals[b.i].u.uPow.value = 2; const x0 = h.x, z0 = h.z;
     yield* tween(.42, t => { h.scale = 1 - ease(t); h.tyaw += .35; h.yaw = h.tyaw; h.y = t * .8; h.x = mixN(x0, a.x, t); h.z = mixN(z0, a.z + .35, t); h.c.u.uFlash.value = t * .85; h.c.u.uFlashC.value.set('#5fd0ff'); });
-    clearNear(b.outX, b.outZ, 6); h.x = b.x; h.z = b.z + .5; portalLock = b.i; camRate = 5.5; yield wait(.2); swirl(b.outX, b.outZ, 60);
+    h.x = b.x; h.z = b.z + .5; portalLock = b.i; camRate = 5.5; yield wait(.2); swirl(b.outX, b.outZ, 60);
     yield* tween(.45, t => { h.scale = ease(t); h.y = (1 - t) * .8; h.z = mixN(b.z + .5, b.outZ, ease(t)); h.c.u.uFlash.value = (1 - t) * .85; h.yaw = h.tyaw = (1 - ease(t)) * 7; });
-    h.y = 0; h.scale = 1; h.c.u.uFlash.value = 0; World.portals.forEach(p => p.u.uPow.value = 1); G.safe = 1.2; camRate = 3.2; G.state = 'play'; refreshField(true);
+    h.y = 0; h.scale = 1; h.c.u.uFlash.value = 0; World.portals.forEach(p => p.u.uPow.value = 1); G.safe = 1.6; camRate = 3.2; G.state = 'play'; refreshField(true);
   }
-  /* إبعاد أي وحش قريب من نقطة ظهور اللاعب حتى لا يخسر ظلمًا */
-  function clearNear(x, z, r) { for (const m of G.monsters) if (Math.hypot(m.x - x, m.z - z) < r) { let best = null, bd = -1; for (const p of m.k.pts) { const d = Math.hypot(p[0] - x, p[1] - z); if (d > bd) { bd = d; best = p; } } m.x = best[0]; m.z = best[1]; m.state = 'idle'; m.wait = 1.5; m.cool = 2; m.speed = 0; } }
+  /* انتشار الوحوش: أماكن بداية متباعدة تتغير كل مرة، بعيدة عن اللاعب */
+  function spreadMonsters() {
+    refreshField(true); const far = MAP.nodes.filter(n => G.heroField[MAP.nearestOpen(n.x, n.z)] > (G.diff === 'easy' ? 200 : G.diff === 'medium' ? 175 : 150)), used = [];
+    for (const m of G.monsters.slice().sort(() => Math.random() - .5)) { let best = far[0], bs = -1; for (const n of far) { const i = MAP.nearestOpen(n.x, n.z), s = Math.min(20, ...used.map(u => u.f[i] / 10)) + Math.random() * 5; if (!used.includes(n) && s > bs) { bs = s; best = n; } } used.push(best); m.home([best.x, best.z]); }
+  }
 
   /* ---------- الاصطدام بالوحش ---------- */
   function checkMonsters() { if (G.safe > 0) return; const h = G.hero; for (const m of G.monsters) { const fx = Math.sin(m.yaw) * .7, fz = Math.cos(m.yaw) * .7; if (Math.hypot(h.x - m.x - fx, h.z - m.z - fz) < 1.5 || Math.hypot(h.x - m.x + fx, h.z - m.z + fz) < 1.35) return void begin('hit', hitBy(m)); } }
@@ -92,7 +97,7 @@ const Game = (() => {
     yield wait(.95); yield* respawn(); G.state = 'play';
   }
   function loseLife() { G.lives = Math.max(0, G.lives - 1); Sound.heart(); UI.hud('heart'); }
-  function* respawn() { UI.wipe(true); yield wait(.42); const h = G.hero; h.place(MAP.start.x, MAP.start.z); G.monsters.forEach(m => m.home()); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); focus = null; portalLock = -1; Object.assign(cam, gameCam()); camRate = 3.2; G.safe = 2.6; h.blink = 2.2; keysHeldReset(); refreshField(true); UI.wipe(false); yield wait(.25); }
+  function* respawn() { UI.wipe(true); yield wait(.42); const h = G.hero; h.place(MAP.start.x, MAP.start.z); spreadMonsters(); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); focus = null; portalLock = -1; Object.assign(cam, gameCam()); camRate = 3.2; G.safe = Math.max(2.2, G.ai.grace); h.blink = 2.2; keysHeldReset(); refreshField(true); UI.wipe(false); yield wait(.25); }
   const keysHeldReset = () => { held = 0; };
 
   /* ---------- بوابات الإجابات ---------- */
@@ -134,8 +139,8 @@ const Game = (() => {
   const paintAnswers = () => World.rooms.forEach(r => r.setText(G.q.a[G.slots[r.id]], G.slotsWrong.has(r.id) ? 'wrong' : ''));
   function deal(first) { let s = [0, 1, 2, 3]; if (!first) { const old = G.slots.join(); do for (let i = 3; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [s[i], s[j]] = [s[j], s[i]]; } while (s.join() === old); } G.slots = s; G.slotsWrong = new Set(); paintAnswers(); World.rooms.forEach(r => { r.reset(); r.idle(); r.label.material.opacity = 1; }); scatterCoins(); }
   function* nextRound(first) {
-    const h = G.hero; UI.wipe(true); UI.board(false); yield wait(.45); deal(first); h.place(MAP.start.x, MAP.start.z); G.monsters.forEach(m => m.home()); portalLock = -1; focus = { x: 0, y: 0, z: fit.z, yaw: 0, pitch: PITCH, d: fit.d * 1.04 }; Object.assign(cam, focus, { d: fit.d * 1.2, pitch: PITCH - .12 }); camRate = 2.2; G.state = 'question'; UI.hud(); UI.wipe(false); yield wait(.15); Sound.question(); UI.board(true, G.q, G.qi + 1, G.order.length);
-    let t = 0; const need = first ? 2.6 : 2.0; while (t < need) { t += (yield) || .016; if (t > .9 && input()) break; } UI.dock(); focus = null; camRate = 3; G.safe = 1.8; refreshField(true); G.state = 'play';
+    const h = G.hero; UI.wipe(true); UI.board(false); yield wait(.45); deal(first); h.place(MAP.start.x, MAP.start.z); tuneAI(); spreadMonsters(); portalLock = -1; focus = { x: 0, y: 0, z: fit.z, yaw: 0, pitch: PITCH, d: fit.d * 1.04 }; Object.assign(cam, focus, { d: fit.d * 1.2, pitch: PITCH - .12 }); camRate = 2.2; G.state = 'question'; UI.hud(); UI.wipe(false); yield wait(.15); Sound.question(); UI.board(true, G.q, G.qi + 1, G.order.length);
+    let t = 0; const need = first ? 2.6 : 2.0; while (t < need) { t += (yield) || .016; if (t > .9 && input()) break; } UI.dock(); focus = null; camRate = 3; G.safe = G.ai.grace; refreshField(true); G.state = 'play'; if (G.qi && G.qi % G.phaseLen === 0) { UI.toast('الوحوش ازدادت قوة!', 'bad'); UI.hud('level'); }
   }
   function start() { Sound.init(); stopAll(); Object.assign(G, { lives: LIVES, coins: START_COINS, correct: 0, wrong: 0, hits: 0, qi: 0, paused: false }); G.order = Bank.order(!G.played); G.played = true; G.t0 = World.time.value; Sound.suspend(false); UI.show(null); document.body.classList.add('playing'); G.state = 'question'; run(nextRound(G.order[0] === Bank.list[0])); }
   function gameOver() { G.state = 'over'; stopAll(); Sound.over(); UI.end(false); }
@@ -152,7 +157,7 @@ const Game = (() => {
   let fieldT = 0; function refreshField(now) { if (!now && (fieldT -= .016) > 0) return; fieldT = .2; MAP.field(G.hero.x, G.hero.z, G.heroField, 1800); }
   function step(dt) {
     stepSeqs(dt); if (G.state === 'play') { G.safe = Math.max(0, G.safe - dt); moveHero(dt); fieldT -= dt; if (fieldT <= 0) refreshField(true); checkPortals(); if (G.state === 'play') checkGates(); if (G.state === 'play') checkMonsters(); } else if (G.state !== 'enter') G.hero.speed = damp(G.hero.speed, 0, 12, dt);
-    const live = G.state === 'play' || G.state === 'menu' || G.state === 'enter' || G.state === 'teleport'; for (const m of G.monsters) { if (live) m.think(dt, G); else { m.speed = damp(m.speed, 0, 8, dt); m.yaw += angDiff(m.yaw, m.tyaw) * Math.min(1, dt * 8); } m.animate(dt, G); }
+    const live = G.state === 'play' || G.state === 'question' || G.state === 'menu' || G.state === 'enter' || G.state === 'teleport'; for (const m of G.monsters) { if (live) m.think(dt, G); else { m.speed = damp(m.speed, 0, 8, dt); m.yaw += angDiff(m.yaw, m.tyaw) * Math.min(1, dt * 8); } m.animate(dt, G); }
     G.hero.update(dt); updateCoins(dt); World.particles(dt); updateCam(dt); World.update(dt, camera);
     const h = G.hero; Sound.update(dt, { x: h.x, quiet: G.state === 'menu', edge: Math.min(25 - Math.abs(h.x), 17 - h.z) + 1, portal: Math.min(...MAP.portals.map(p => Math.hypot(p.x - h.x, p.z - h.z))), monsters: G.monsters });
   }
@@ -172,9 +177,9 @@ const Game = (() => {
     try {
       await Promise.race([Promise.all(['900 40px Cairo', '700 40px Cairo', '40px Lalezar'].map(f => document.fonts.load(f, 'أبج 123'))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
       await World.build(PITCH, p => UI.progress(p * .85)); World.envFrom(renderer); G.hero = new Hero(World.scene); G.hero.onStep = r => { Sound.step(r); const h = G.hero; if (r > .5) World.emit(2, () => ({ x: h.x + rnd(-.2, .2), y: .08, z: h.z + rnd(-.2, .2), vy: .5, s0: .16, s1: .55, t: .45, a: .3, r: .8, G: .66, b: .46 })); }; UI.progress(.9); await new Promise(r => setTimeout(r));
-      G.monsters = Object.keys(MONSTERS).map(k => new Monster(World.scene, k)); const small = Math.min(innerWidth, innerHeight) < 520; G.zoom = small ? 0 : 1; setQuality(matchMedia('(pointer:coarse)').matches ? 1 : 0); refreshField(true); menu(); Object.assign(cam, { x: 0, y: 0, z: 0, yaw: .8, pitch: .5, d: fit.d * .9 }); UI.progress(1); UI.ready(); requestAnimationFrame(frame);
+      G.order = Bank.order(true); tuneAI(); G.monsters = Object.keys(MONSTERS).map(k => new Monster(World.scene, k)); const small = Math.min(innerWidth, innerHeight) < 520; G.zoom = small ? 0 : 1; setQuality(matchMedia('(pointer:coarse)').matches ? 1 : 0); refreshField(true); menu(); Object.assign(cam, { x: 0, y: 0, z: 0, yaw: .8, pitch: .5, d: fit.d * .9 }); UI.progress(1); UI.ready(); requestAnimationFrame(frame);
     } catch (e) { UI.fatal(e); }
   }
   addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250)); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
-  return Object.assign(G, { boot, start, menu, pause, resize, step, input, cam, ZOOMS, render: () => renderer.render(World.scene, camera), info: () => renderer.info.render, coinsList: () => coins, portalLock: () => portalLock, setQuality, run, scatterCoins, getFit: () => fit, camera: () => camera, setFocus: f => { focus = f; } });
+  return Object.assign(G, { boot, start, menu, pause, resize, step, input, cam, ZOOMS, render: () => renderer.render(World.scene, camera), info: () => renderer.info.render, coinsList: () => coins, portalLock: () => portalLock, setQuality, run, tuneAI, spreadMonsters, scatterCoins, getFit: () => fit, camera: () => camera, setFocus: f => { focus = f; } });
 })();
