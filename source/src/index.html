@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>متاهة الإجابات</title>
+<meta name="claude:search" content="لعبة تعليمية ثلاثية الأبعاد بالعربية: مغامر داخل متاهة حجرية معلقة في السماء، يتجنب أربعة وحوش ويدخل بوابة الإجابة الصحيحة. تعمل باللمس ولوحة المفاتيح، وفيها بوابتان سحريتان ومحرر أسئلة. 3D maze quiz game with monsters, portals and an editable question bank.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/*FONTS*/
+:root{--ink:#fff8e6;--dark:#2b1608;--gold:#ffc93c;--line:#4a260c;--red:#ef3f35;--green:#35c94a;--sat:env(safe-area-inset-top,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#3c86c8;color:var(--ink);font:700 16px/1.5 Cairo,Tahoma,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stage{position:fixed;top:0;left:0;width:100vw;height:100vh;overflow:hidden;container-type:size;direction:rtl}
+#stage.rot{transform-origin:0 0;transform:translateX(100vw) rotate(90deg);--sal:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-left,0px)}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){#hud *,.screen *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="view" aria-label="ساحة المتاهة ثلاثية الأبعاد"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gC" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#ffc628"/><stop offset="1" stop-color="#d07a04"/></radialGradient>
+<linearGradient id="gH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6a"/><stop offset=".5" stop-color="#ec2f2b"/><stop offset="1" stop-color="#a90d18"/></linearGradient>
+<linearGradient id="gK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cf36a"/><stop offset="1" stop-color="#1b9a34"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe6ff"/><stop offset="1" stop-color="#1b78d8"/></linearGradient>
+<symbol id="i-coin" viewBox="0 0 48 48"><circle cx="24" cy="25.5" r="20" fill="#7a3f02"/><circle cx="24" cy="23" r="20" fill="url(#gC)" stroke="#7a3f02" stroke-width="2.5"/><circle cx="24" cy="23" r="13.5" fill="none" stroke="#c97a08" stroke-width="2.6"/><path d="M24 14l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L24 28.2l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z" fill="#fff0a6" stroke="#c97a08" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 15a16 16 0 0 1 9-7" stroke="#fffbe0" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 43C10 32 4 25 4 16.500A10.500 10.500 0 0 1 24 12a10.500 10.500 0 0 1 20 4.500C44 25 38 32 24 43z" fill="url(#gH)" stroke="#5a0510" stroke-width="3" stroke-linejoin="round"/><path d="M10.500 17a6 6 0 0 1 5.500-6" stroke="#fff" stroke-opacity=".85" stroke-width="3.600" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><path d="M5 26l7-7 8 8L37 7l7 6-23 29z" fill="url(#gK)" stroke="#0b4a18" stroke-width="3" stroke-linejoin="round"/><path d="M12 23l8 8L36 12" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-level" viewBox="0 0 48 48"><path d="M24 4l17 6v13c0 11-7.500 17.500-17 21C14.500 40.500 7 34 7 23V10z" fill="url(#gS)" stroke="#0c3562" stroke-width="3" stroke-linejoin="round"/><path d="M24 13l3.200 6.500 7.200 1-5.200 5 1.200 7.200L24 29.300l-6.400 3.400 1.200-7.200-5.200-5 7.200-1z" fill="#fff6c8"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.600"/><rect x="14" y="4" width="5" height="16" rx="1.600"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><g class="on" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></g></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M15.500 15.500L21 21M10.500 7.700v5.600M7.700 10.500h5.600" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+<symbol id="orn" viewBox="0 0 60 60"><path d="M6 6h30M6 6v48M6 54h30M16 16h14L16 30zM16 44h14L16 30zM30 30l10-10 10 10-10 10zM36 6l24 24-24 24" fill="none" stroke="#f3c27a" stroke-width="3.500" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<style>
+#joyzone{position:absolute;left:0;bottom:0;width:46%;height:78%;touch-action:none;display:none}
+.touch.playing #joyzone{display:block}
+#joy{position:absolute;left:calc(3cqw + var(--sal));bottom:calc(5cqh + var(--sab));width:clamp(104px,33cqh,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06) 55%,rgba(255,255,255,.22) 72%);border:2.5px solid rgba(255,248,226,.5);box-shadow:0 4px 18px rgba(20,10,0,.28),inset 0 0 18px rgba(255,255,255,.14);opacity:.62;transition:opacity .2s}
+#joy.on{opacity:.95}
+#joy::before{content:"";position:absolute;inset:9%;background:conic-gradient(from -9deg,#fff6 0 18deg,#0000 0 90deg,#fff6 0 108deg,#0000 0 180deg,#fff6 0 198deg,#0000 0 270deg,#fff6 0 288deg,#0000 0);-webkit-mask:radial-gradient(circle,#0000 80%,#000 81% 94%,#0000 95%);mask:radial-gradient(circle closest-side,#0000 80%,#000 81% 94%,#0000 95%)}
+#knob{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff3cf,#e2ae5c 48%,#8f551c);border:2px solid #5d330d;box-shadow:0 5px 10px rgba(20,8,0,.45),inset 0 2px 3px #fff9}
+#hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.playing #hud{opacity:1}
+.stats{position:absolute;top:calc(2.2cqh + var(--sat));display:flex;gap:1.5cqw;direction:ltr}
+.stats.l{left:calc(2cqw + var(--sal))}.stats.r{right:calc(2cqw + var(--sar))}
+.stat{display:flex;align-items:center;gap:.6cqh;font-size:clamp(16px,min(5.4cqh,3.1cqw),50px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:.16em var(--dark);paint-order:stroke fill;filter:drop-shadow(0 .06em .08em rgba(0,0,0,.4))}
+.stat svg{width:1.18em;height:1.18em}
+.stat.pop svg{animation:pop .55s}
+.stat.low svg{animation:beat 1s infinite}
+@keyframes pop{30%{transform:scale(1.55) rotate(-9deg)}60%{transform:scale(.9)}}
+@keyframes beat{40%{transform:scale(1.18)}}
+#board{position:absolute;top:calc(1.4cqh + var(--sat));left:50%;width:min(48cqw,120cqh);transform:translate(-50%,-150%);transition:transform .65s cubic-bezier(.3,1.3,.5,1),width .5s;border:.55cqh solid #6d3a11;border-radius:1.8cqh;background:url(/*WOOD*/) center/62cqh auto;box-shadow:0 .9cqh 0 #4b250a,0 1.8cqh 3cqh rgba(20,8,0,.42),inset 0 .5cqh 0 rgba(255,220,150,.5),inset 0 -.8cqh 1.2cqh rgba(60,24,0,.45)}
+#board.on{transform:translate(-50%,0)}
+#board.big{transform:translate(-50%,26cqh);width:min(76cqw,170cqh)}
+#board svg{position:absolute;top:8%;bottom:8%;height:84%;width:auto;aspect-ratio:1;right:.8cqh;filter:drop-shadow(0 2px 0 #6d3a11)}
+#board svg+svg{right:auto;left:.8cqh;transform:scaleX(-1)}
+#board.big svg{height:44%;top:28%}
+#board p{margin:0;padding:1cqh 9cqh 1.3cqh;text-align:center;line-height:1.35;font-weight:900;color:#fffdf4;-webkit-text-stroke:.17em #321604;paint-order:stroke fill;text-wrap:balance}
+#board.big p{padding:4.5cqh 13cqh 5cqh}
+#qnum{position:absolute;bottom:-2.9cqh;left:50%;transform:translateX(-50%);padding:.1cqh 2cqh;border-radius:3cqh;background:#4b250a;border:.3cqh solid #d99a45;font-size:clamp(10px,2.5cqh,20px);white-space:nowrap;color:#ffe6b0;line-height:1.5}
+.tools{position:absolute;bottom:calc(3cqh + var(--sab));right:calc(2cqw + var(--sar));display:flex;gap:1.4cqh;direction:ltr;pointer-events:auto}
+.tool{width:clamp(42px,8.6cqh,70px);aspect-ratio:1;border-radius:26%;border:.35cqh solid #5a3110;background:linear-gradient(#f7dfae,#d9ab66 55%,#bd8741);color:#4a260c;display:grid;place-items:center;box-shadow:0 .75cqh 0 #6b3b12,0 1.3cqh 1.6cqh rgba(20,8,0,.4),inset 0 .35cqh 0 #fff4d2;cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s}
+.tool svg{width:58%;height:58%;fill:currentColor}
+.tool:active{transform:translateY(.55cqh);box-shadow:0 .2cqh 0 #6b3b12,inset 0 .35cqh 0 #fff4d2}
+.tool .m{display:none}.muted .tool .s{display:none}.muted .tool .m{display:block}
+#hint{position:absolute;bottom:17cqh;right:calc(2cqw + var(--sar));padding:.6cqh 2cqh;border-radius:2cqh;background:#2b1608d9;font-size:clamp(12px,3cqh,22px);opacity:0;transition:opacity .25s}
+#hint.on{opacity:1}
+#toast{position:absolute;left:50%;top:18cqh;transform:translateX(-50%);text-align:center;opacity:0;font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.15;white-space:nowrap}
+#toast b{display:block;font-weight:400;font-size:clamp(28px,12cqh,104px);-webkit-text-stroke:.14em var(--dark);paint-order:stroke fill}
+#toast span{display:inline-block;font-size:clamp(20px,7cqh,58px);color:#ffd84a;-webkit-text-stroke:.16em var(--dark);paint-order:stroke fill;direction:ltr}
+#toast.good b{color:#8dff7c}#toast.bad b{color:#ff8a72}
+#toast.on{animation:toast 2.1s both}
+@keyframes toast{0%{opacity:0;transform:translateX(-50%) scale(.4)}14%{opacity:1;transform:translateX(-50%) scale(1.12)}22%,80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-5cqh)}}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+#flash.red{background:radial-gradient(ellipse,#0000 45%,#f01c10c0);animation:fl .7s}#flash.green{background:radial-gradient(ellipse,#0000 40%,#3dff7a90);animation:fl 1s}
+@keyframes fl{15%{opacity:1}100%{opacity:0}}
+#wipe{position:absolute;inset:0;pointer-events:none;background:#1d0f06;clip-path:circle(0 at 50% 50%);opacity:0;transition:opacity .38s}
+#wipe.on{clip-path:none;opacity:1}
+</style>
+<div id="hud">
+  <div class="stats l"><div class="stat" id="h-coin"><svg><use href="#i-coin"/></svg><span id="v-coin">1000</span></div></div>
+  <div class="stats r"><div class="stat" id="h-level"><span id="v-level">1</span><svg><use href="#i-level"/></svg></div><div class="stat" id="h-heart"><span id="v-heart">10</span><svg><use href="#i-heart"/></svg></div><div class="stat" id="h-check"><span id="v-check">0</span><svg><use href="#i-check"/></svg></div></div>
+  <div id="board" role="status"><svg><use href="#orn"/></svg><svg><use href="#orn"/></svg><p id="qtext"></p><div id="qnum"></div></div>
+  <div id="toast" role="status"><b></b><span></span></div>
+  <div id="hint"></div>
+</div>
+<div id="joyzone"><div id="joy"><div id="knob"></div></div></div>
+<div id="flash"></div>
+<div class="tools" id="tools">
+  <button class="tool" data-act="zoom" aria-label="تقريب الكاميرا" title="الكاميرا (C)"><svg><use href="#i-cam"/></svg></button>
+  <button class="tool" data-act="pause" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (Esc)"><svg><use href="#i-pause"/></svg></button>
+  <button class="tool" data-act="mute" aria-label="الصوت" title="الصوت (M)"><svg class="s"><use href="#i-sound"/></svg><svg class="m"><use href="#i-mute"/></svg></button>
+  <button class="tool" data-act="full" aria-label="ملء الشاشة" title="ملء الشاشة"><svg><use href="#i-full"/></svg></button>
+</div>
+<div id="wipe"></div>
+
+<style>
+#tools [data-act=zoom],#tools [data-act=pause]{display:none}.playing #tools .tool{display:grid}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:calc(2cqh + var(--sat)) calc(3cqw + var(--sar)) calc(2cqh + var(--sab)) calc(3cqw + var(--sal))}
+.screen.open{display:flex;animation:in .35s}
+@keyframes in{from{opacity:0}}
+.dim{background:rgba(26,12,3,.62)}
+.btn{font:900 clamp(15px,5cqh,38px)/1.2 Cairo,Tahoma,sans-serif;color:#fffdf2;-webkit-text-stroke:.13em rgba(50,20,0,.75);paint-order:stroke fill;border:.45cqh solid #5a3110;border-radius:2.6cqh;padding:1.5cqh 4.5cqh 1.7cqh;min-height:44px;background:linear-gradient(#f2bd6e,#cf863a 55%,#b06a26);box-shadow:0 1cqh 0 #6b3b12,0 1.8cqh 2.4cqh rgba(20,8,0,.42),inset 0 .5cqh 0 #ffe7b8;cursor:pointer;transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:hover,.tool:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(.8cqh);box-shadow:0 .2cqh 0 #6b3b12,inset 0 .5cqh 0 #ffe7b8}
+.btn.go{background:linear-gradient(#9df06c,#3fb93a 52%,#21892c);border-color:#0f4d1a;box-shadow:0 1.1cqh 0 #11561d,0 2cqh 2.6cqh rgba(20,8,0,.42),inset 0 .5cqh 0 #dcffc2;-webkit-text-stroke-color:rgba(8,54,16,.85)}
+.btn.go:active{box-shadow:0 .3cqh 0 #11561d,inset 0 .5cqh 0 #dcffc2}
+.btn.s{font-size:clamp(13px,3.1cqh,22px);padding:.9cqh 2.4cqh 1.1cqh;border-radius:1.7cqh}
+.btn.red{background:linear-gradient(#ff9a84,#dc4a38 55%,#a92a1e);border-color:#5c130b;box-shadow:0 .8cqh 0 #6d180e,inset 0 .4cqh 0 #ffd2c6}
+:is(.btn,.tool,input,textarea,select):focus-visible{outline:3px solid #7fe3ff;outline-offset:3px}
+.panel{position:relative;border:.7cqh solid #6d3a11;border-radius:3cqh;background:url(/*WOOD*/) center/70cqh auto;box-shadow:0 1.3cqh 0 #4b250a,0 3cqh 5cqh rgba(20,8,0,.5),inset 0 .6cqh 0 rgba(255,220,150,.5);padding:3.2cqh 4.5cqh 4cqh;max-height:100%}
+.panel h2{font:400 clamp(26px,9.5cqh,78px)/1.15 Lalezar,Cairo,sans-serif;margin:0 0 2cqh;text-align:center;color:#ffe08a;-webkit-text-stroke:.13em #3a1a05;paint-order:stroke fill}
+#sc-start{flex-direction:column;align-items:flex-end;justify-content:center;padding-inline:0;background:linear-gradient(to left,rgba(20,34,70,.5),rgba(20,34,70,0) 56%)}
+#sc-start .in{margin-left:0;margin-right:0;width:min(62cqw,105cqh);align-self:flex-start;padding-inline:calc(5cqw + var(--sar)) 0;display:flex;flex-direction:column;align-items:center}
+#sc-start h1{margin:0;font:400 clamp(44px,22cqh,190px)/.92 Lalezar,Cairo,sans-serif;text-align:center;background:linear-gradient(#fff6c4 18%,#ffc93c 52%,#e8800e 84%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .018em 0 #5a2606) drop-shadow(.018em 0 0 #5a2606) drop-shadow(-.018em 0 0 #5a2606) drop-shadow(0 -.018em 0 #5a2606) drop-shadow(0 .05em 0 #5a2606) drop-shadow(0 .06em .06em rgba(10,5,0,.5));padding:.06em .1em .1em;white-space:nowrap}
+#sc-start p{margin:1cqh 0 3.4cqh;font-size:clamp(14px,4.3cqh,34px);font-weight:900;text-align:center;-webkit-text-stroke:.17em #1f2f55;paint-order:stroke fill;text-wrap:balance;line-height:1.4}
+#sc-start .btn.go{font-size:clamp(22px,8.4cqh,66px);padding:1.4cqh 11cqh 1.9cqh;animation:call 2.2s infinite}
+@keyframes call{50%{transform:scale(1.04)}}
+.row{display:flex;gap:2cqh;justify-content:center;flex-wrap:wrap}
+#sc-start .row{margin-top:3.6cqh}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2cqh;max-width:150cqh}
+.how div{background:#fff1cfe8;color:#3a1c08;border-radius:2cqh;padding:1.8cqh 1.8cqh 2cqh;text-align:center;font-size:clamp(11.5px,3.05cqh,24px);line-height:1.5;box-shadow:inset 0 0 0 .3cqh #c98f46}
+.how svg{height:13cqh;width:auto;max-width:100%;margin:0 auto 1cqh}
+.how b{display:block;font-size:1.18em;font-weight:900;margin-bottom:.4cqh}
+.col{display:flex;flex-direction:column;gap:2.1cqh;align-items:stretch}
+.volrow{display:flex;align-items:center;gap:2cqh;font-size:clamp(14px,3.7cqh,28px);background:#3a1c0899;border-radius:2cqh;padding:1.2cqh 2.4cqh;min-width:60cqh}
+.vol{flex:1;appearance:none;-webkit-appearance:none;height:32px;background:none;direction:ltr;min-width:0}
+.vol::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(to right,var(--gold) var(--p,80%),#1f0e03 0)}
+.vol::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(to right,var(--gold) var(--p,80%),#1f0e03 0)}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,#e2ae5c 50%,#8f551c);border:2px solid #5d330d}
+.vol::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#e2ae5c;border:2px solid #5d330d}
+#sc-end{background:rgba(40,8,3,.62)}#sc-end.win{background:rgba(8,40,20,.4)}#sc-end.win h2{color:#a8ff8c}
+#end-sub{margin:-1cqh 0 2.4cqh;text-align:center;font-size:clamp(14px,3.8cqh,30px);-webkit-text-stroke:.16em #3a1a05;paint-order:stroke fill}
+#end-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh;margin-bottom:3.4cqh;min-width:92cqh}
+#end-stats div{background:#fff1cfe8;color:#3a1c08;border-radius:1.8cqh;padding:1.2cqh 1.4cqh;text-align:center;box-shadow:inset 0 0 0 .3cqh #c98f46}
+#end-stats b{display:block;font-size:clamp(20px,6.4cqh,50px);font-weight:900;line-height:1.2;direction:ltr}
+#end-stats span{font-size:clamp(11px,2.8cqh,22px)}
+/* محرر الأسئلة */
+#sc-bank .panel{width:min(94cqw,1180px);height:96cqh;display:flex;flex-direction:column;padding:12px 16px 14px;gap:9px;-webkit-user-select:text;user-select:text}
+#sc-bank header,#sc-bank footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sc-bank h2{font-size:clamp(22px,6.5cqh,44px);margin:0;margin-inline-end:auto}
+#sc-bank .btn{font-size:clamp(13px,2.9cqh,17px);padding:5px 14px 7px;border-radius:12px;min-height:40px}
+.bk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:12px;position:relative}
+#bank-list{overflow-y:auto;background:#fff1cf;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 3px #c98f46}
+#bank-list button{display:flex;gap:8px;width:100%;text-align:start;border:0;background:none;color:#3a1c08;font:700 14px/1.45 Cairo,Tahoma,sans-serif;padding:8px;border-radius:9px;cursor:pointer;min-height:44px;align-items:center}
+#bank-list button span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#bank-list i{font-style:normal;flex:none;min-width:28px;height:28px;border-radius:8px;background:#d9a75c;display:grid;place-items:center;font-weight:900}
+#bank-list .sel{background:#ffd98c}#bank-list .bad i{background:#ef6a55;color:#fff}
+#bank-form,#bank-io{overflow-y:auto;background:#fff1cf;color:#3a1c08;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 3px #c98f46}
+#bank-form label,.lab{display:block;font-size:14px;margin:0 0 3px}
+#bank-form :is(input[type=text],textarea,select),#bank-io textarea{width:100%;font:700 16px/1.5 Cairo,Tahoma,sans-serif;color:#2b1608;background:#fffdf6;border:2px solid #cfa468;border-radius:9px;padding:6px 10px;min-height:42px;resize:none}
+.ans{display:flex;gap:8px;align-items:center;margin-top:7px}
+.ans input[type=radio]{width:26px;height:26px;accent-color:#21892c;flex:none;margin:0}
+.ans:has(:checked) input[type=text]{border-color:#21892c;background:#eaffdf}
+#bank-io{position:absolute;inset:0;display:none;flex-direction:column;gap:8px}#bank-io.open{display:flex}
+#bank-io textarea{flex:1;min-height:90px}#bank-io pre{margin:0;font:700 13px/1.6 Cairo,Tahoma,sans-serif;background:#f3dba6;border-radius:9px;padding:6px 10px;white-space:pre-wrap}
+#bank-msg{flex:1;min-width:120px;font-size:14px;color:#eaffcf;-webkit-text-stroke:.16em #3a1a05;paint-order:stroke fill}#bank-msg.bad{color:#ffc4b4}
+/* التحميل والخطأ */
+#load,#fatal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;background:linear-gradient(#1f6fc0,#69b4e8 70%,#d9eefa);transition:opacity .6s;text-align:center;padding:20px}
+#load.done{opacity:0;pointer-events:none}
+#load strong{font:400 clamp(40px,17cqh,140px)/1 Lalezar,Cairo,sans-serif;color:#ffd54a;-webkit-text-stroke:.12em #5a2606;paint-order:stroke fill}
+#bar{width:min(60cqw,420px);height:22px;border-radius:12px;background:#4b250a;border:3px solid #6d3a11;overflow:hidden;direction:rtl}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe48a,#ffb52a);border-radius:8px;transition:width .2s}
+#fatal{background:#3a1c08;z-index:9}#fatal p{max-width:34em;margin:0;font-size:18px}
+</style>
+<section class="screen" id="sc-start"><div class="in"><h1>متاهة الإجابات</h1><p>اعبر الممرات، راوغ الوحوش، وادخل بوابة الإجابة الصحيحة</p><button class="btn go" data-act="start" data-focus>ابدأ</button><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="bank">بنك الأسئلة</button></div></div></section>
+<section class="screen dim" id="sc-help"><div class="panel"><h2>طريقة اللعب</h2><div class="how">
+<div><svg viewBox="0 0 120 80"><g fill="#d9a75c" stroke="#5a3110" stroke-width="3"><rect x="43" y="6" width="32" height="30" rx="7"/><rect x="7" y="42" width="32" height="30" rx="7"/><rect x="43" y="42" width="32" height="30" rx="7"/><rect x="79" y="42" width="32" height="30" rx="7"/></g><g fill="#5a3110"><path d="M59 14l8 12H51zM59 64l8-12H51zM15 57l12-8v16zM103 57l-12-8v16z"/></g></svg><b>تحرّك</b>الأسهم أو WASD، أو عصا التحكم باللمس. استمر بالضغط لتركض.</div>
+<div><svg viewBox="0 0 120 80"><path d="M8 78V20h26v58zM86 78V20h26v58zM2 6h116v18H2z" fill="#d9a75c" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M36 78V26h48v52z" fill="#47d765"/><path d="M46 52l10 10 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>أجب</b>ادخل بوابة الإجابة الصحيحة. الإجابة الخاطئة تهبط بك في الحفرة!</div>
+<div><svg viewBox="0 0 120 80"><path d="M22 34C4 26 6 6 20 4c-4 12 4 18 16 20M98 34c18-8 16-28 2-30 4 12-4 18-16 20" fill="#ffd36a" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M24 40c0-18 16-26 36-26s36 8 36 26c0 22-14 36-36 36S24 62 24 40z" fill="#9348bf" stroke="#3c1460" stroke-width="3"/><path d="M36 32l16 8-14 6zM84 32l-16 8 14 6z" fill="#ffd040"/><path d="M40 56h40l-6 10-5-7-5 9-4-8-4 8-5-9-5 7z" fill="#fff" stroke="#3c1460" stroke-width="2"/></svg><b>احذر الوحوش</b>تطاردك إذا اقتربت من منطقتها. كل اصطدام يفقدك قلبًا.</div>
+<div><svg viewBox="0 0 120 80"><path d="M30 78V40a30 30 0 0 1 60 0v38z" fill="#93a5b8" stroke="#39495c" stroke-width="3"/><path d="M41 78V41a19 19 0 0 1 38 0v37z" fill="#1467ff"/><path d="M60 50c5-5 11 0 9 6s-14 8-18 0 2-19 12-18" fill="none" stroke="#9fe8ff" stroke-width="4" stroke-linecap="round"/></svg><b>البوابة الزرقاء</b>تنقلك فورًا إلى الزاوية المقابلة، وهي أفضل مهرب.</div></div>
+<div class="row" style="margin-top:3cqh"><button class="btn" data-act="back" data-focus>فهمت</button></div></div></section>
+<section class="screen dim" id="sc-pause"><div class="panel"><h2>استراحة</h2><div class="col"><button class="btn go" data-act="resume" data-focus>متابعة</button><div class="volrow"><label for="vol1">الصوت</label><input class="vol" id="vol1" type="range" min="0" max="100"><button class="btn s mutelabel" data-act="mute">كتم الصوت</button></div><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="again">إعادة اللعب</button><button class="btn s" data-act="menu">الشاشة الرئيسية</button></div></div></div></section>
+<section class="screen" id="sc-end"><div class="panel"><h2 id="end-title"></h2><p id="end-sub"></p><div id="end-stats"></div><div class="row"><button class="btn go" data-act="again" data-focus>إعادة اللعب</button><button class="btn" data-act="menu">الشاشة الرئيسية</button></div></div></section>
+<section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><button class="btn" data-act="q-new">سؤال جديد</button><button class="btn" data-act="q-import">إضافة مجموعة</button><button class="btn" data-act="q-copy">نسخ الكل</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
+<div class="bk"><div id="bank-list"></div><form id="bank-form"><label for="f-q">نص السؤال</label><textarea id="f-q" rows="2"></textarea><div class="lab" style="margin-top:9px">الإجابات (ضع العلامة عند الصحيحة)</div>
+<div class="ans"><input type="radio" name="f-c" id="f-c0" aria-label="الإجابة الأولى صحيحة"><input type="text" id="f-a0" aria-label="الإجابة الأولى"></div><div class="ans"><input type="radio" name="f-c" id="f-c1" aria-label="الإجابة الثانية صحيحة"><input type="text" id="f-a1" aria-label="الإجابة الثانية"></div><div class="ans"><input type="radio" name="f-c" id="f-c2" aria-label="الإجابة الثالثة صحيحة"><input type="text" id="f-a2" aria-label="الإجابة الثالثة"></div><div class="ans"><input type="radio" name="f-c" id="f-c3" aria-label="الإجابة الرابعة صحيحة"><input type="text" id="f-a3" aria-label="الإجابة الرابعة"></div>
+<div class="ans"><label for="f-d" style="margin:0;white-space:nowrap">الصعوبة</label><select id="f-d"><option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option></select><button type="button" class="btn red" data-act="q-del">حذف</button></div></form>
+<div id="bank-io"><pre>اكتب كل سؤال في سطر، وتحته أربع إجابات، وضع * قبل الصحيحة، واترك سطرًا فارغًا بين الأسئلة:
+كم عدد أركان الإسلام؟
+ثلاثة
+* خمسة
+ستة
+سبعة
+أو الصق من Excel: السؤال، الإجابات الأربع، رقم الصحيحة، الصعوبة (1 إلى 3).</pre><textarea id="io-text" aria-label="نص الأسئلة"></textarea><div class="row" style="justify-content:flex-start"><button type="button" class="btn go" data-act="q-add">إضافة إلى الموجود</button><button type="button" class="btn" data-act="q-replace">استبدال الكل</button><label class="btn" for="io-file">اختيار ملف</label><input type="file" id="io-file" accept=".txt,.json,.csv,.tsv" hidden><button type="button" class="btn" data-act="q-import">إلغاء</button></div></div></div>
+<footer><div id="bank-msg" role="status"></div><button class="btn" data-act="back">رجوع</button><button class="btn go" data-act="q-save">حفظ</button></footer></div></section>
+<div id="load"><strong>متاهة الإجابات</strong><div id="bar"><i></i></div></div>
+<div id="fatal" hidden><p></p><button class="btn go" data-act="reload">إعادة التحميل</button></div>
+</div>
+<!--SCRIPTS-->
+</body>
+</html>
