@@ -47,12 +47,8 @@ svg{display:block}
 </defs></svg>
 
 <style>
-#joyzone{position:absolute;left:0;bottom:0;width:46%;height:78%;touch-action:none;display:none}
+#joyzone{position:absolute;inset:0;touch-action:none;display:none}
 .touch.playing #joyzone{display:block}
-#joy{position:absolute;left:calc(3cqw + var(--sal));bottom:calc(5cqh + var(--sab));width:clamp(104px,33cqh,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06) 55%,rgba(255,255,255,.22) 72%);border:2.5px solid rgba(255,248,226,.5);box-shadow:0 4px 18px rgba(20,10,0,.28),inset 0 0 18px rgba(255,255,255,.14);opacity:.62;transition:opacity .2s}
-#joy.on{opacity:.95}
-#joy::before{content:"";position:absolute;inset:9%;background:conic-gradient(from -9deg,#fff6 0 18deg,#0000 0 90deg,#fff6 0 108deg,#0000 0 180deg,#fff6 0 198deg,#0000 0 270deg,#fff6 0 288deg,#0000 0);-webkit-mask:radial-gradient(circle,#0000 80%,#000 81% 94%,#0000 95%);mask:radial-gradient(circle closest-side,#0000 80%,#000 81% 94%,#0000 95%)}
-#knob{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff3cf,#e2ae5c 48%,#8f551c);border:2px solid #5d330d;box-shadow:0 5px 10px rgba(20,8,0,.45),inset 0 2px 3px #fff9}
 #hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
 .playing #hud{opacity:1}
 .stats{position:absolute;top:calc(2.2cqh + var(--sat));display:flex;gap:1.5cqw;direction:ltr}
@@ -98,7 +94,7 @@ svg{display:block}
   <div id="toast" role="status"><b></b><span></span></div>
   <div id="hint"></div>
 </div>
-<div id="joyzone"><div id="joy"><div id="knob"></div></div></div>
+<div id="joyzone"></div>
 <div id="flash"></div>
 <div class="tools" id="tools">
   <button class="tool" data-act="zoom" aria-label="تقريب الكاميرا" title="الكاميرا (C)"><svg><use href="#i-cam"/></svg></button>
@@ -185,7 +181,7 @@ svg{display:block}
 </style>
 <section class="screen" id="sc-start"><div class="in"><h1>جاوب أو ياكلونك!</h1><p>اعبر الممرات، راوغ الوحوش، وادخل بوابة الإجابة الصحيحة</p><div id="levels" role="group" aria-label="مستوى الصعوبة"><button data-act="diff" data-d="easy">سهل</button><button data-act="diff" data-d="medium">متوسط</button><button data-act="diff" data-d="hard">صعب</button></div><button class="btn go" data-act="start" data-focus>ابدأ</button><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="bank">بنك الأسئلة</button></div></div></section>
 <section class="screen dim" id="sc-help"><div class="panel"><h2>طريقة اللعب</h2><div class="how">
-<div><svg viewBox="0 0 120 80"><g fill="#d9a75c" stroke="#5a3110" stroke-width="3"><rect x="43" y="6" width="32" height="30" rx="7"/><rect x="7" y="42" width="32" height="30" rx="7"/><rect x="43" y="42" width="32" height="30" rx="7"/><rect x="79" y="42" width="32" height="30" rx="7"/></g><g fill="#5a3110"><path d="M59 14l8 12H51zM59 64l8-12H51zM15 57l12-8v16zM103 57l-12-8v16z"/></g></svg><b>تحرّك</b>الأسهم أو WASD، أو عصا التحكم باللمس. استمر بالضغط لتركض.</div>
+<div><svg viewBox="0 0 120 80"><g fill="#d9a75c" stroke="#5a3110" stroke-width="3"><rect x="43" y="6" width="32" height="30" rx="7"/><rect x="7" y="42" width="32" height="30" rx="7"/><rect x="43" y="42" width="32" height="30" rx="7"/><rect x="79" y="42" width="32" height="30" rx="7"/></g><g fill="#5a3110"><path d="M59 14l8 12H51zM59 64l8-12H51zM15 57l12-8v16zM103 57l-12-8v16z"/></g></svg><b>تحرّك</b>الأسهم أو WASD، أو اسحب إصبعك على الشاشة نحو الاتجاه الذي تريده. استمر لتركض.</div>
 <div><svg viewBox="0 0 120 80"><path d="M8 78V20h26v58zM86 78V20h26v58zM2 6h116v18H2z" fill="#d9a75c" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M36 78V26h48v52z" fill="#47d765"/><path d="M46 52l10 10 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>أجب</b>ادخل بوابة الإجابة الصحيحة. الإجابة الخاطئة تهبط بك في الحفرة!</div>
 <div><svg viewBox="0 0 120 80"><path d="M22 34C4 26 6 6 20 4c-4 12 4 18 16 20M98 34c18-8 16-28 2-30 4 12-4 18-16 20" fill="#ffd36a" stroke="#5a3110" stroke-width="3" stroke-linejoin="round"/><path d="M24 40c0-18 16-26 36-26s36 8 36 26c0 22-14 36-36 36S24 62 24 40z" fill="#9348bf" stroke="#3c1460" stroke-width="3"/><path d="M36 32l16 8-14 6zM84 32l-16 8 14 6z" fill="#ffd040"/><path d="M40 56h40l-6 10-5-7-5 9-4-8-4 8-5-9-5 7z" fill="#fff" stroke="#3c1460" stroke-width="2"/></svg><b>احذر الوحوش</b>تتجول في كل الممرات. إذا رأتك لاحقتك حتى تمسك بك أو تدخل بوابة إجابة!</div>
 <div><svg viewBox="0 0 120 80"><path d="M30 78V40a30 30 0 0 1 60 0v38z" fill="#93a5b8" stroke="#39495c" stroke-width="3"/><path d="M41 78V41a19 19 0 0 1 38 0v37z" fill="#1467ff"/><path d="M60 50c5-5 11 0 9 6s-14 8-18 0 2-19 12-18" fill="none" stroke="#9fe8ff" stroke-width="4" stroke-linecap="round"/></svg><b>البوابة الزرقاء</b>تنقلك فورًا إلى الزاوية المقابلة، وهي أفضل مهرب.</div></div>

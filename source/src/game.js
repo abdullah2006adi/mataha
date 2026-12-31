@@ -42,10 +42,11 @@ const Game = (() => {
   addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys.delete(k); });
   addEventListener('blur', () => { keys.clear(); endJoy(); });
   const pt = e => rot ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY };
-  const jz = $('#joyzone'), jb = $('#joy'), jk = $('#knob');
-  function endJoy() { joy.on = false; joy.id = null; joy.x = joy.y = 0; jk.style.transform = ''; jb.classList.remove('on'); jb.style.left = jb.style.top = jb.style.bottom = ''; }
-  jz.addEventListener('pointerdown', e => { if (joy.on || (e.pointerType === 'mouse' && !document.body.classList.contains('touch'))) return; e.preventDefault(); try { jz.setPointerCapture(e.pointerId); } catch (_) {} const p = pt(e), r = jb.offsetWidth / 2; joy.on = true; joy.id = e.pointerId; joy.cx = clamp(p.x, r * .75, vw); joy.cy = clamp(p.y, r, vh - r * .75); jb.style.left = joy.cx - r + 'px'; jb.style.top = joy.cy - r + 'px'; jb.style.bottom = 'auto'; jb.classList.add('on'); moveJoy(p); });
-  function moveJoy(p) { const R = jb.offsetWidth * .36; let dx = p.x - joy.cx, dy = p.y - joy.cy; const l = Math.hypot(dx, dy), m = Math.min(1, l / R); if (l > 1) { dx /= l; dy /= l; } jk.style.transform = `translate(${dx * m * R}px,${dy * m * R}px)`; const z = m < .16 ? 0 : m; joy.x = dx * z; joy.y = dy * z; }
+  /* اللمس: ضع إصبعك في أي مكان واسحب باتجاه الحركة، بلا عصا ظاهرة. نقطة البداية تتبع الإصبع ليكون تغيير الاتجاه فوريًا */
+  const jz = $('#joyzone'), dragR = () => clamp(vh * .1, 32, 60);
+  function endJoy() { joy.on = false; joy.id = null; joy.x = joy.y = 0; }
+  jz.addEventListener('pointerdown', e => { if (joy.on || (e.pointerType === 'mouse' && !document.body.classList.contains('touch'))) return; e.preventDefault(); try { jz.setPointerCapture(e.pointerId); } catch (_) {} const p = pt(e); joy.on = true; joy.id = e.pointerId; joy.cx = p.x; joy.cy = p.y; joy.x = joy.y = 0; });
+  function moveJoy(p) { const R = dragR(); let dx = p.x - joy.cx, dy = p.y - joy.cy; const l = Math.hypot(dx, dy); if (l < R * .16) { joy.x = joy.y = 0; return; } dx /= l; dy /= l; if (l > R) { joy.cx = p.x - dx * R; joy.cy = p.y - dy * R; } const m = Math.min(1, l / R); joy.x = dx * m; joy.y = dy * m; }
   jz.addEventListener('pointermove', e => { if (joy.on && e.pointerId === joy.id) moveJoy(pt(e)); });
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) jz.addEventListener(n, e => { if (e.pointerId === joy.id) endJoy(); });
   addEventListener('contextmenu', e => { if (e.target.closest('#stage') && !typing(e)) e.preventDefault(); });
