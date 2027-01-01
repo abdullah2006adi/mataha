@@ -26,6 +26,7 @@ const UI = (() => {
     'q-new': () => addRow(), 'q-del': b => { const i = +b.closest('.qr').dataset.i; gone = { i, x: bank[i] }; bank.splice(i, 1); if (!bank.length) bank.push(Bank.newRow()); drawBank(); keep(); msg('حُذف السؤال.'); $('#q-undo').hidden = false; },
     'q-undo': () => { if (!gone) return; bank.splice(gone.i, 0, gone.x); gone = null; drawBank(); keep(); },
     'q-reset': e => { if (!e.dataset.sure) { e.dataset.sure = 1; e.textContent = 'اضغط للتأكيد'; setTimeout(() => { delete e.dataset.sure; e.textContent = 'استعادة الأصل'; }, 2500); return; } Bank.reset(); bank = structuredClone(Bank.rows); drawBank(); keep(); },
+    'q-paste': () => pasteBtn(), 'q-unpaste': () => openBox(false),
     'q-add': () => doImport(false), 'q-replace': () => doImport(true), 'q-cancel': () => { pend = null; $('#bank-ask').hidden = true; },
     'q-copy': async () => { try { await navigator.clipboard.writeText(Bank.tsv(bank.filter(x => !Bank.blank(x)))); msg('نُسخ الجدول. الصقه في إكسل لحفظه.'); } catch (e) { msg('تعذر النسخ في هذا المتصفح.', 1); } }
   };
@@ -35,7 +36,7 @@ const UI = (() => {
   let bank = [], gone = null, pend = null, kt; const msg = (t, bad) => { const m = $('#bank-msg'); m.textContent = t; m.className = bad ? 'bad' : ''; $('#q-undo').hidden = true; }, body = $('#qbody');
   const HEAD = ['السؤال', 'الإجابة الصحيحة', 'إجابة خاطئة 1', 'إجابة خاطئة 2', 'إجابة خاطئة 3'];
   const slot = (x, k) => k === 1 ? x.c - 1 : [0, 1, 2, 3].filter(i => i !== x.c - 1)[k - 2], getC = (x, k) => k ? x.a[slot(x, k)] : x.q, setC = (x, k, v) => { if (k) x.a[slot(x, k)] = v; else x.q = v; };
-  function openBank() { bank = structuredClone(Bank.rows); gone = pend = null; $('#bank-ask').hidden = true; show('bank'); drawBank(); status(); body.parentNode.scrollTop = 0; }
+  function openBank() { bank = structuredClone(Bank.rows); gone = pend = null; $('#bank-ask').hidden = true; openBox(false); show('bank'); drawBank(); status(); body.parentNode.scrollTop = 0; }
   const rowHTML = (x, i) => `<div class="qr" data-i="${i}"><i>${i + 1}</i>${HEAD.map((h, k) => `<textarea rows="1" data-k="${k}" class="k${k}" aria-label="${h}، سطر ${i + 1}" placeholder="${h}">${esc(getC(x, k))}</textarea>`).join('')}<select aria-label="الصعوبة، سطر ${i + 1}">${['سهل', 'متوسط', 'صعب'].map((t, k) => `<option value="${k + 1}"${x.d === k + 1 ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="del" data-act="q-del" aria-label="حذف السؤال ${i + 1}" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div>`;
   function fit(list) { list.forEach(t => { t.style.height = 'auto'; }); const h = list.map(t => t.scrollHeight); list.forEach((t, i) => { t.style.height = h[i] + 4 + 'px'; }); }
   const mark = r => { const x = bank[+r.dataset.i], e = Bank.blank(x); r.querySelectorAll('textarea').forEach(t => t.classList.toggle('need', !e && !t.value.trim())); };
@@ -45,8 +46,19 @@ const UI = (() => {
   function keep() { clearTimeout(kt); const ok = Bank.set(bank); Game.played = false; status(); if (!ok) msg('تعذر الحفظ في هذا المتصفح، وستبقى الأسئلة حتى إغلاق الصفحة.', 1); }
   body.addEventListener('input', e => { const r = e.target.closest('.qr'), x = bank[+r.dataset.i]; if (e.target.tagName === 'SELECT') x.d = +e.target.value; else { setC(x, +e.target.dataset.k, e.target.value.replace(/\s*\n\s*/g, ' ')); fit([e.target]); mark(r); } clearTimeout(kt); kt = setTimeout(keep, 350); });
   body.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'TEXTAREA') return; e.preventDefault(); const all = [...body.querySelectorAll('textarea')], n = all[all.indexOf(e.target) + 1]; if (n) n.focus(); else addRow(); }); // Enter ينتقل للخانة التالية
-  body.addEventListener('paste', e => { const t = e.clipboardData?.getData('text/plain') || ''; if (!t.includes('\t') || e.target.tagName !== 'TEXTAREA') return; e.preventDefault(); const i0 = +e.target.closest('.qr').dataset.i, k0 = +e.target.dataset.k, g = Bank.cells(t); // لصق جدول من إكسل
-    if (!k0 && g[0].length > 4) { const n = Bank.fromCells(g); bank.splice(i0, Bank.blank(bank[i0]) ? 1 : 0, ...n); } else g.forEach((r, a) => { const x = bank[i0 + a] ||= Bank.newRow(); r.forEach((v, b) => { if (k0 + b < 5) setC(x, k0 + b, v.trim()); }); }); drawBank(); keep(); });
+  /* اللصق من إكسل: من الزر، أو Ctrl+V في أي مكان من الشاشة، أو داخل خانة */
+  const box = $('#paste-box'), openBox = on => { box.hidden = !on; if (on) { $('#paste-in').value = ''; $('#paste-in').focus(); } };
+  function clip(dt) { const h = dt.getData('text/html'); if (/<t[dh][\s>]/i.test(h)) { const t = [...new DOMParser().parseFromString(h, 'text/html').querySelectorAll('tr')].map(r => [...r.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim())); if (t.length) return t; } const t = dt.getData('text/plain') || ''; return t ? Bank.cells(t) : []; }
+  function offer(g) { const n = g.some(r => r.length > 1) ? Bank.fromCells(g) : []; if (!n.length) return false; openBox(false); pend = n; $('#ask-n').textContent = `عدد الأسئلة الملصقة: ${n.length}`; if (bank.every(Bank.blank)) doImport(true); else $('#bank-ask').hidden = false; return true; }
+  const noTable = () => msg('لم أجد جدولًا. حدد الأعمدة الخمسة في إكسل وانسخها، ثم الصقها هنا.', 1);
+  async function pasteBtn() { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {} if (!t.includes('\t') || !offer(Bank.cells(t))) openBox(true); }
+  document.addEventListener('paste', e => {
+    if (cur !== 'bank' || !e.clipboardData) return; const g = clip(e.clipboardData), cell = e.target.closest?.('#qbody textarea'), wide = Math.max(0, ...g.map(r => r.length));
+    if (cell && g.length < 2 && wide < 2) return; e.preventDefault(); // نص عادي داخل خانة: لصق عادي
+    if (!cell || (cell.dataset.k === '0' && wide > 4)) { if (!offer(g)) noTable(); return; }
+    const i0 = +cell.closest('.qr').dataset.i, k0 = +cell.dataset.k; g.forEach((r, a) => { const x = bank[i0 + a] ||= Bank.newRow(); r.forEach((v, b) => { if (k0 + b < 5) setC(x, k0 + b, v.trim()); }); }); drawBank(); keep(); // جزء من جدول: يملأ الخانات من مكان المؤشر
+  });
+  $('#paste-in').addEventListener('input', e => { const t = e.target.value; if (t.includes('\t') && !offer(Bank.cells(t))) noTable(); });
   $('#io-file').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { pend = await Bank.readFile(f); } catch (er) { pend = null; return msg(er.message === 'xls' ? 'هذا ملف إكسل بالصيغة القديمة xls. احفظه بصيغة xlsx ثم أدرجه.' : 'تعذرت قراءة الملف. استخدم ملف إكسل xlsx أو CSV.', 1); } if (!pend.length) { pend = null; return msg('لم أجد أسئلة في الورقة الأولى من الملف.', 1); } $('#ask-n').textContent = `عدد الأسئلة في الملف: ${pend.length}`; $('#bank-ask').hidden = false; });
   function doImport(replace) { if (!pend) return; const old = bank.filter(x => !Bank.blank(x)), at = replace ? 0 : old.length; bank = replace ? pend : old.concat(pend); pend = gone = null; $('#bank-ask').hidden = true; drawBank(); keep(); body.children[at]?.scrollIntoView({ block: 'start' }); }
   U.init = () => { Sound.setVolume((store.get('vol') ?? 80) / 100); setDiff(store.get('diff')); if (store.get('muted')) Sound.setMuted(true); sync(); };
