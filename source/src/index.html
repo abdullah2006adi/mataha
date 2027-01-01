@@ -156,20 +156,24 @@ svg{display:block}
 #sc-bank header,#sc-bank footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #sc-bank h2{font-size:clamp(22px,6.5cqh,44px);margin:0;margin-inline-end:auto}
 #sc-bank .btn{font-size:clamp(13px,2.9cqh,17px);padding:5px 14px 7px;border-radius:12px;min-height:40px}
-.bk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:12px;position:relative}
-#bank-list{overflow-y:auto;background:#fff1cf;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 3px #c98f46}
-#bank-list button{display:flex;gap:8px;width:100%;text-align:start;border:0;background:none;color:#3a1c08;font:700 14px/1.45 Cairo,Tahoma,sans-serif;padding:8px;border-radius:9px;cursor:pointer;min-height:44px;align-items:center}
-#bank-list button span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#bank-list i{font-style:normal;flex:none;min-width:28px;height:28px;border-radius:8px;background:#d9a75c;display:grid;place-items:center;font-weight:900}
-#bank-list .sel{background:#ffd98c}#bank-list .bad i{background:#ef6a55;color:#fff}
-#bank-form,#bank-io{overflow-y:auto;background:#fff1cf;color:#3a1c08;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 3px #c98f46}
-#bank-form label,.lab{display:block;font-size:14px;margin:0 0 3px}
-#bank-form :is(input[type=text],textarea,select),#bank-io textarea{width:100%;font:700 16px/1.5 Cairo,Tahoma,sans-serif;color:#2b1608;background:#fffdf6;border:2px solid #cfa468;border-radius:9px;padding:6px 10px;min-height:42px;resize:none}
-.ans{display:flex;gap:8px;align-items:center;margin-top:7px}
-.ans input[type=radio]{width:26px;height:26px;accent-color:#21892c;flex:none;margin:0}
-.ans:has(:checked) input[type=text]{border-color:#21892c;background:#eaffdf}
-#bank-io{position:absolute;inset:0;display:none;flex-direction:column;gap:8px}#bank-io.open{display:flex}
-#bank-io textarea{flex:1;min-height:90px}#bank-io pre{margin:0;font:700 13px/1.6 Cairo,Tahoma,sans-serif;background:#f3dba6;border-radius:9px;padding:6px 10px;white-space:pre-wrap}
+#sc-bank{padding:calc(1cqh + var(--sat)) calc(1cqw + var(--sar)) calc(1cqh + var(--sab)) calc(1cqw + var(--sal))}
+#sc-bank .panel{width:min(98cqw,1500px);height:98cqh}
+.qt{flex:1;min-height:0;overflow:auto;background:#fff1cf;border-radius:12px;box-shadow:inset 0 0 0 3px #c98f46;padding:0 8px 6px;overscroll-behavior:contain}
+.qh,.qr{display:grid;grid-template-columns:30px minmax(0,2.1fr) repeat(4,minmax(0,1fr)) 84px 40px;gap:6px;align-items:center;min-width:740px}
+.qh{position:sticky;top:0;z-index:1;background:#8f551c;color:#fff3d6;font-size:14px;margin:0 -8px 6px;padding:7px 8px;text-align:center}
+.qh .ok{color:#b9ff9c}
+.qr{padding:4px 0;border-bottom:1px solid #e6c88f;color:#3a1c08}
+.qr i{font-style:normal;text-align:center;font-weight:900}
+.qr textarea,.qr select{width:100%;margin:0;font:700 15px/1.45 Cairo,Tahoma,sans-serif;color:#2b1608;background:#fffdf6;border:2px solid #d9b67c;border-radius:8px;padding:6px 8px;min-height:40px;resize:none;overflow:hidden;display:block}
+.qr .k1{background:#e6fbd9;border-color:#4fae45}
+.qr textarea.need{border-color:#e0503c;background:#ffe9e2}
+.qr textarea::placeholder{color:#a98a5c;font-weight:400}
+.qr select{padding:4px 2px;text-align:center}
+.del{width:40px;height:40px;border:0;border-radius:10px;background:none;color:#b5392a;display:grid;place-items:center;cursor:pointer;padding:0}.del:hover{background:#ffd9cf}.del svg{width:18px}
+.plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-width:740px;min-height:44px;margin-top:9px;position:sticky;bottom:6px;box-shadow:0 0 0 6px #fff1cf;border:2.5px dashed #b07a34;border-radius:12px;background:#ffe3a3;color:#5a3110;font:900 17px/1 Cairo,Tahoma,sans-serif;cursor:pointer}.plus:hover{background:#ffd77f}
+.plus svg{width:26px;height:26px}
+#bank-ask{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#2b1608e0;border-radius:12px;padding:8px 12px}
+@media(pointer:coarse){.qr textarea,.qr select{font-size:16px}}
 #bank-msg{flex:1;min-width:120px;font-size:14px;color:#eaffcf;-webkit-text-stroke:.16em #3a1a05;paint-order:stroke fill}#bank-msg.bad{color:#ffc4b4}
 /* التحميل والخطأ */
 #load,#fatal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;background:linear-gradient(#1f6fc0,#69b4e8 70%,#d9eefa);transition:opacity .6s;text-align:center;padding:20px}
@@ -188,18 +192,10 @@ svg{display:block}
 <div class="row" style="margin-top:3cqh"><button class="btn" data-act="back" data-focus>فهمت</button></div></div></section>
 <section class="screen dim" id="sc-pause"><div class="panel"><h2>استراحة</h2><div class="col"><button class="btn go" data-act="resume" data-focus>متابعة</button><div class="volrow"><label for="vol1">الصوت</label><input class="vol" id="vol1" type="range" min="0" max="100"><button class="btn s mutelabel" data-act="mute">كتم الصوت</button></div><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="again">إعادة اللعب</button><button class="btn s" data-act="menu">الشاشة الرئيسية</button></div></div></div></section>
 <section class="screen" id="sc-end"><div class="panel"><h2 id="end-title"></h2><p id="end-sub"></p><div id="end-stats"></div><div class="row"><button class="btn go" data-act="again" data-focus>إعادة اللعب</button><button class="btn" data-act="menu">الشاشة الرئيسية</button></div></div></section>
-<section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><button class="btn" data-act="q-new">سؤال جديد</button><button class="btn" data-act="q-import">إضافة مجموعة</button><button class="btn" data-act="q-copy">نسخ الكل</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
-<div class="bk"><div id="bank-list"></div><form id="bank-form"><label for="f-q">نص السؤال</label><textarea id="f-q" rows="2"></textarea><div class="lab" style="margin-top:9px">الإجابات (ضع العلامة عند الصحيحة)</div>
-<div class="ans"><input type="radio" name="f-c" id="f-c0" aria-label="الإجابة الأولى صحيحة"><input type="text" id="f-a0" aria-label="الإجابة الأولى"></div><div class="ans"><input type="radio" name="f-c" id="f-c1" aria-label="الإجابة الثانية صحيحة"><input type="text" id="f-a1" aria-label="الإجابة الثانية"></div><div class="ans"><input type="radio" name="f-c" id="f-c2" aria-label="الإجابة الثالثة صحيحة"><input type="text" id="f-a2" aria-label="الإجابة الثالثة"></div><div class="ans"><input type="radio" name="f-c" id="f-c3" aria-label="الإجابة الرابعة صحيحة"><input type="text" id="f-a3" aria-label="الإجابة الرابعة"></div>
-<div class="ans"><label for="f-d" style="margin:0;white-space:nowrap">الصعوبة</label><select id="f-d"><option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option></select><button type="button" class="btn red" data-act="q-del">حذف</button></div></form>
-<div id="bank-io"><pre>اكتب كل سؤال في سطر، وتحته أربع إجابات، وضع * قبل الصحيحة، واترك سطرًا فارغًا بين الأسئلة:
-كم عدد أركان الإسلام؟
-ثلاثة
-* خمسة
-ستة
-سبعة
-أو الصق من Excel: السؤال، الإجابات الأربع، رقم الصحيحة، الصعوبة (1 إلى 3).</pre><textarea id="io-text" aria-label="نص الأسئلة"></textarea><div class="row" style="justify-content:flex-start"><button type="button" class="btn go" data-act="q-add">إضافة إلى الموجود</button><button type="button" class="btn" data-act="q-replace">استبدال الكل</button><label class="btn" for="io-file">اختيار ملف</label><input type="file" id="io-file" accept=".txt,.json,.csv,.tsv" hidden><button type="button" class="btn" data-act="q-import">إلغاء</button></div></div></div>
-<footer><div id="bank-msg" role="status"></div><button class="btn" data-act="back">رجوع</button><button class="btn go" data-act="q-save">حفظ</button></footer></div></section>
+<section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><label class="btn go" for="io-file" title="الأعمدة بالترتيب: السؤال، الصحيحة، ثلاث إجابات خاطئة">إدراج من إكسل</label><input type="file" id="io-file" accept=".xlsx,.xls,.csv,.tsv,.txt,.json" hidden><button class="btn" data-act="q-copy">نسخ الجدول</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
+<div id="bank-ask" hidden><span id="ask-n"></span><button class="btn go" data-act="q-add">إضافة إلى الموجود</button><button class="btn" data-act="q-replace">استبدال الكل</button><button class="btn" data-act="q-cancel">إلغاء</button></div>
+<div class="qt"><div class="qh"><span>م</span><span>السؤال</span><span class="ok">الإجابة الصحيحة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>الصعوبة</span><span></span></div><div id="qbody"></div><button type="button" class="plus" data-act="q-new" aria-label="إضافة سؤال جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>سؤال جديد</button></div>
+<footer><div id="bank-msg" role="status"></div><button class="btn" id="q-undo" data-act="q-undo" hidden>تراجع</button><button class="btn go" data-act="back">تم</button></footer></div></section>
 <div id="load"><strong>جاوب أو ياكلونك!</strong><div id="bar"><i></i></div></div>
 <div id="fatal" hidden><p></p><button class="btn go" data-act="reload">إعادة التحميل</button></div>
 </div>

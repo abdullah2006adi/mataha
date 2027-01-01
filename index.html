@@ -162,20 +162,24 @@ svg{display:block}
 #sc-bank header,#sc-bank footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #sc-bank h2{font-size:clamp(22px,6.5cqh,44px);margin:0;margin-inline-end:auto}
 #sc-bank .btn{font-size:clamp(13px,2.9cqh,17px);padding:5px 14px 7px;border-radius:12px;min-height:40px}
-.bk{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:12px;position:relative}
-#bank-list{overflow-y:auto;background:#fff1cf;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 3px #c98f46}
-#bank-list button{display:flex;gap:8px;width:100%;text-align:start;border:0;background:none;color:#3a1c08;font:700 14px/1.45 Cairo,Tahoma,sans-serif;padding:8px;border-radius:9px;cursor:pointer;min-height:44px;align-items:center}
-#bank-list button span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#bank-list i{font-style:normal;flex:none;min-width:28px;height:28px;border-radius:8px;background:#d9a75c;display:grid;place-items:center;font-weight:900}
-#bank-list .sel{background:#ffd98c}#bank-list .bad i{background:#ef6a55;color:#fff}
-#bank-form,#bank-io{overflow-y:auto;background:#fff1cf;color:#3a1c08;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 3px #c98f46}
-#bank-form label,.lab{display:block;font-size:14px;margin:0 0 3px}
-#bank-form :is(input[type=text],textarea,select),#bank-io textarea{width:100%;font:700 16px/1.5 Cairo,Tahoma,sans-serif;color:#2b1608;background:#fffdf6;border:2px solid #cfa468;border-radius:9px;padding:6px 10px;min-height:42px;resize:none}
-.ans{display:flex;gap:8px;align-items:center;margin-top:7px}
-.ans input[type=radio]{width:26px;height:26px;accent-color:#21892c;flex:none;margin:0}
-.ans:has(:checked) input[type=text]{border-color:#21892c;background:#eaffdf}
-#bank-io{position:absolute;inset:0;display:none;flex-direction:column;gap:8px}#bank-io.open{display:flex}
-#bank-io textarea{flex:1;min-height:90px}#bank-io pre{margin:0;font:700 13px/1.6 Cairo,Tahoma,sans-serif;background:#f3dba6;border-radius:9px;padding:6px 10px;white-space:pre-wrap}
+#sc-bank{padding:calc(1cqh + var(--sat)) calc(1cqw + var(--sar)) calc(1cqh + var(--sab)) calc(1cqw + var(--sal))}
+#sc-bank .panel{width:min(98cqw,1500px);height:98cqh}
+.qt{flex:1;min-height:0;overflow:auto;background:#fff1cf;border-radius:12px;box-shadow:inset 0 0 0 3px #c98f46;padding:0 8px 6px;overscroll-behavior:contain}
+.qh,.qr{display:grid;grid-template-columns:30px minmax(0,2.1fr) repeat(4,minmax(0,1fr)) 84px 40px;gap:6px;align-items:center;min-width:740px}
+.qh{position:sticky;top:0;z-index:1;background:#8f551c;color:#fff3d6;font-size:14px;margin:0 -8px 6px;padding:7px 8px;text-align:center}
+.qh .ok{color:#b9ff9c}
+.qr{padding:4px 0;border-bottom:1px solid #e6c88f;color:#3a1c08}
+.qr i{font-style:normal;text-align:center;font-weight:900}
+.qr textarea,.qr select{width:100%;margin:0;font:700 15px/1.45 Cairo,Tahoma,sans-serif;color:#2b1608;background:#fffdf6;border:2px solid #d9b67c;border-radius:8px;padding:6px 8px;min-height:40px;resize:none;overflow:hidden;display:block}
+.qr .k1{background:#e6fbd9;border-color:#4fae45}
+.qr textarea.need{border-color:#e0503c;background:#ffe9e2}
+.qr textarea::placeholder{color:#a98a5c;font-weight:400}
+.qr select{padding:4px 2px;text-align:center}
+.del{width:40px;height:40px;border:0;border-radius:10px;background:none;color:#b5392a;display:grid;place-items:center;cursor:pointer;padding:0}.del:hover{background:#ffd9cf}.del svg{width:18px}
+.plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-width:740px;min-height:44px;margin-top:9px;position:sticky;bottom:6px;box-shadow:0 0 0 6px #fff1cf;border:2.5px dashed #b07a34;border-radius:12px;background:#ffe3a3;color:#5a3110;font:900 17px/1 Cairo,Tahoma,sans-serif;cursor:pointer}.plus:hover{background:#ffd77f}
+.plus svg{width:26px;height:26px}
+#bank-ask{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#2b1608e0;border-radius:12px;padding:8px 12px}
+@media(pointer:coarse){.qr textarea,.qr select{font-size:16px}}
 #bank-msg{flex:1;min-width:120px;font-size:14px;color:#eaffcf;-webkit-text-stroke:.16em #3a1a05;paint-order:stroke fill}#bank-msg.bad{color:#ffc4b4}
 /* التحميل والخطأ */
 #load,#fatal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;background:linear-gradient(#1f6fc0,#69b4e8 70%,#d9eefa);transition:opacity .6s;text-align:center;padding:20px}
@@ -194,18 +198,10 @@ svg{display:block}
 <div class="row" style="margin-top:3cqh"><button class="btn" data-act="back" data-focus>فهمت</button></div></div></section>
 <section class="screen dim" id="sc-pause"><div class="panel"><h2>استراحة</h2><div class="col"><button class="btn go" data-act="resume" data-focus>متابعة</button><div class="volrow"><label for="vol1">الصوت</label><input class="vol" id="vol1" type="range" min="0" max="100"><button class="btn s mutelabel" data-act="mute">كتم الصوت</button></div><div class="row"><button class="btn s" data-act="help">طريقة اللعب</button><button class="btn s" data-act="again">إعادة اللعب</button><button class="btn s" data-act="menu">الشاشة الرئيسية</button></div></div></div></section>
 <section class="screen" id="sc-end"><div class="panel"><h2 id="end-title"></h2><p id="end-sub"></p><div id="end-stats"></div><div class="row"><button class="btn go" data-act="again" data-focus>إعادة اللعب</button><button class="btn" data-act="menu">الشاشة الرئيسية</button></div></div></section>
-<section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><button class="btn" data-act="q-new">سؤال جديد</button><button class="btn" data-act="q-import">إضافة مجموعة</button><button class="btn" data-act="q-copy">نسخ الكل</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
-<div class="bk"><div id="bank-list"></div><form id="bank-form"><label for="f-q">نص السؤال</label><textarea id="f-q" rows="2"></textarea><div class="lab" style="margin-top:9px">الإجابات (ضع العلامة عند الصحيحة)</div>
-<div class="ans"><input type="radio" name="f-c" id="f-c0" aria-label="الإجابة الأولى صحيحة"><input type="text" id="f-a0" aria-label="الإجابة الأولى"></div><div class="ans"><input type="radio" name="f-c" id="f-c1" aria-label="الإجابة الثانية صحيحة"><input type="text" id="f-a1" aria-label="الإجابة الثانية"></div><div class="ans"><input type="radio" name="f-c" id="f-c2" aria-label="الإجابة الثالثة صحيحة"><input type="text" id="f-a2" aria-label="الإجابة الثالثة"></div><div class="ans"><input type="radio" name="f-c" id="f-c3" aria-label="الإجابة الرابعة صحيحة"><input type="text" id="f-a3" aria-label="الإجابة الرابعة"></div>
-<div class="ans"><label for="f-d" style="margin:0;white-space:nowrap">الصعوبة</label><select id="f-d"><option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option></select><button type="button" class="btn red" data-act="q-del">حذف</button></div></form>
-<div id="bank-io"><pre>اكتب كل سؤال في سطر، وتحته أربع إجابات، وضع * قبل الصحيحة، واترك سطرًا فارغًا بين الأسئلة:
-كم عدد أركان الإسلام؟
-ثلاثة
-* خمسة
-ستة
-سبعة
-أو الصق من Excel: السؤال، الإجابات الأربع، رقم الصحيحة، الصعوبة (1 إلى 3).</pre><textarea id="io-text" aria-label="نص الأسئلة"></textarea><div class="row" style="justify-content:flex-start"><button type="button" class="btn go" data-act="q-add">إضافة إلى الموجود</button><button type="button" class="btn" data-act="q-replace">استبدال الكل</button><label class="btn" for="io-file">اختيار ملف</label><input type="file" id="io-file" accept=".txt,.json,.csv,.tsv" hidden><button type="button" class="btn" data-act="q-import">إلغاء</button></div></div></div>
-<footer><div id="bank-msg" role="status"></div><button class="btn" data-act="back">رجوع</button><button class="btn go" data-act="q-save">حفظ</button></footer></div></section>
+<section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><label class="btn go" for="io-file" title="الأعمدة بالترتيب: السؤال، الصحيحة، ثلاث إجابات خاطئة">إدراج من إكسل</label><input type="file" id="io-file" accept=".xlsx,.xls,.csv,.tsv,.txt,.json" hidden><button class="btn" data-act="q-copy">نسخ الجدول</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
+<div id="bank-ask" hidden><span id="ask-n"></span><button class="btn go" data-act="q-add">إضافة إلى الموجود</button><button class="btn" data-act="q-replace">استبدال الكل</button><button class="btn" data-act="q-cancel">إلغاء</button></div>
+<div class="qt"><div class="qh"><span>م</span><span>السؤال</span><span class="ok">الإجابة الصحيحة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>الصعوبة</span><span></span></div><div id="qbody"></div><button type="button" class="plus" data-act="q-new" aria-label="إضافة سؤال جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>سؤال جديد</button></div>
+<footer><div id="bank-msg" role="status"></div><button class="btn" id="q-undo" data-act="q-undo" hidden>تراجع</button><button class="btn go" data-act="back">تم</button></footer></div></section>
 <div id="load"><strong>جاوب أو ياكلونك!</strong><div id="bar"><i></i></div></div>
 <div id="fatal" hidden><p></p><button class="btn go" data-act="reload">إعادة التحميل</button></div>
 </div>
@@ -4347,19 +4343,51 @@ const Bank = (() => {
   const KEY = 'maze-answers-bank-v1'; let list;
   const valid = x => x && typeof x.q === 'string' && x.q.trim() && Array.isArray(x.a) && x.a.length === 4 && x.a.every(s => String(s).trim()) && x.c >= 1 && x.c <= 4;
   const clean = x => ({ q: x.q.trim(), a: x.a.map(s => String(s).trim()), c: +x.c, d: clamp(+x.d || 1, 1, 3) });
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) { const v = s.filter(valid).map(clean); if (v.length) list = v; } } catch (e) {}
-  list ||= DEFAULT_QUESTIONS.map(clean);
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } };
+  /* rows: كل أسطر الجدول حتى الناقصة، list: المكتمل منها فقط وهو ما يدخل اللعبة */
+  let rows; const row = x => ({ q: String(x?.q ?? ''), a: [0, 1, 2, 3].map(i => String(x?.a?.[i] ?? '')), c: clamp(+x?.c || 1, 1, 4), d: clamp(+x?.d || 1, 1, 3) }), blank = x => !x.q.trim() && x.a.every(s => !s.trim());
+  const use = r => { rows = r.map(row); list = rows.filter(valid).map(clean); if (!list.length) list = DEFAULT_QUESTIONS.map(clean); };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length) use(s); } catch (e) {}
+  if (!rows) use(DEFAULT_QUESTIONS);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rows.filter(r => !blank(r)))); return true; } catch (e) { return false; } };
   const digits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-  /* الاستيراد: JSON أو جدول منسوخ من Excel أو نص بسيط */
-  function parse(txt) {
-    txt = txt.trim(); const ok = [], bad = []; if (!txt) return { ok, bad };
-    if (txt[0] === '[') { try { JSON.parse(txt).forEach((x, i) => valid(x) ? ok.push(clean(x)) : bad.push(i + 1)); } catch (e) { bad.push('الملف غير مكتمل'); } return { ok, bad }; }
-    if (txt.includes('\t')) { txt.split(/\r?\n/).filter(l => l.trim()).forEach((l, i) => { const p = l.split('\t').map(s => s.trim()), x = { q: p[0], a: p.slice(1, 5), c: +digits(p[5] || ''), d: +digits(p[6] || '') || 1 }; if (valid(x)) ok.push(clean(x)); else if (i || /\d|[٠-٩]/.test(p[5] || '')) bad.push(i + 1); }); return { ok, bad }; }
-    txt.split(/\r?\n\s*\r?\n/).forEach((b, i) => { const L = b.split(/\r?\n/).map(s => s.trim()).filter(Boolean), x = { q: L[0], a: [], c: 0, d: 1 }; for (const l of L.slice(1)) { const m = digits(l).match(/^(?:الصعوبة|مستوى)\s*[:：]\s*(\d)/); if (m) { x.d = +m[1]; continue; } if (/^[*✓✔]/.test(l)) x.c = x.a.length + 1; x.a.push(l.replace(/^[*✓✔\-–•]\s*/, '').replace(/^[\d٠-٩]+\s*[.)\-]\s+/, '')); } valid(x) ? ok.push(clean(x)) : bad.push(i + 1); });
-    return { ok, bad };
+
+  /* جدول نصي (CSV أو منسوخ من إكسل) إلى خلايا، مع دعم النص بين علامتي اقتباس */
+  function cells(txt) {
+    txt = txt.replace(/^\uFEFF/, ''); const first = txt.split('\n')[0], sep = first.includes('\t') ? '\t' : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ','; const out = []; let r = [], c = '', q = false;
+    for (let i = 0; i < txt.length; i++) { const ch = txt[i]; if (q) { if (ch === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"' && !c) q = true; else if (ch === sep) { r.push(c); c = ''; } else if (ch === '\n') { r.push(c); out.push(r); r = []; c = ''; } else if (ch !== '\r') c += ch; }
+    if (c || r.length) { r.push(c); out.push(r); } return out;
   }
-  return { get list() { return list; }, set(l) { list = l.filter(valid).map(clean); return save(); }, reset() { list = DEFAULT_QUESTIONS.map(clean); save(); }, parse, valid, json: () => JSON.stringify(list, null, 1),
+  /* قراءة ملف إكسل xlsx مباشرة في المتصفح: فك الضغط ثم قراءة أول ورقة */
+  async function xlsx(buf) {
+    const v = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error('zip'); const files = {}; let p = v.getUint32(e + 16, true);
+    for (let n = v.getUint16(e + 10, true); n--;) { const nl = v.getUint16(p + 28, true), name = td.decode(u8.subarray(p + 46, p + 46 + nl)); files[name.replace(/^\//, '')] = { m: v.getUint16(p + 10, true), s: v.getUint32(p + 20, true), o: v.getUint32(p + 42, true) }; p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+    const xml = async n => { const f = files[n]; if (!f) return null; const st = f.o + 30 + v.getUint16(f.o + 26, true) + v.getUint16(f.o + 28, true); let d = u8.subarray(st, st + f.s); if (f.m) d = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); return new DOMParser().parseFromString(td.decode(d), 'application/xml'); };
+    const all = (n, t) => [...n.getElementsByTagNameNS('*', t)], text = n => all(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+    const wb = await xml('xl/workbook.xml'), rel = await xml('xl/_rels/workbook.xml.rels'), ss = await xml('xl/sharedStrings.xml'), S = ss ? all(ss, 'si').map(text) : []; if (!wb) throw Error('xlsx');
+    for (const sh of all(wb, 'sheet')) {
+      const id = [...sh.attributes].find(a => a.localName === 'id')?.value, t = rel && all(rel, 'Relationship').find(r => r.getAttribute('Id') === id)?.getAttribute('Target'), doc = t && await xml(t[0] === '/' ? t.slice(1) : 'xl/' + t); if (!doc) continue;
+      const out = all(doc, 'row').map(r => { const o = []; let k = 0; for (const c of all(r, 'c')) { const ref = (c.getAttribute('r') || '').match(/^[A-Z]+/); if (ref) k = [...ref[0]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1; const ty = c.getAttribute('t'), val = all(c, 'v')[0]?.textContent ?? ''; o[k++] = ty === 's' ? S[+val] ?? '' : ty === 'inlineStr' ? text(c) : ty === 'e' ? '' : val; } return Array.from(o, x => x ?? ''); });
+      if (out.some(r => r.some(c => c.trim()))) return out;
+    }
+    return [];
+  }
+  /* خلايا الجدول إلى أسئلة: السؤال، الصحيحة، ثم ثلاث خاطئة، ثم الصعوبة إن وجدت. ويتعرف على عناوين الأعمدة أيًا كان ترتيبها */
+  function fromCells(t) {
+    t = t.map(r => r.map(c => String(c).trim())).filter(r => r.some(Boolean)); if (!t.length) return [];
+    let Q = 0, C = 1, W = [2, 3, 4], D = 5, N = -1; const h = t[0], isQ = c => /سؤال|أسئلة|اسئلة|question/i.test(c) && c.length < 30 && !/[؟?]/.test(c), isA = c => /إجاب|اجاب|جواب|أجوب|خيار|صحيح|خاط|خطأ|answer|correct|wrong/i.test(c);
+    if (h.some(isQ) && h.some(c => isA(c) && c.length < 40)) {
+      t = t.slice(1); Q = h.findIndex(isQ); N = h.findIndex(c => /رقم/.test(c) && /صحيح/.test(c)); C = h.findIndex((c, i) => i !== N && i !== Q && (/correct/i.test(c) && !/in/i.test(c) || /صحيح|صواب/.test(c) && !/غير|خاط|خطأ|رقم/.test(c))); D = h.findIndex(c => /صعوبة|مستوى|level/i.test(c));
+      const A = h.map((c, i) => i).filter(i => i !== Q && i !== N && i !== D && i !== C && isA(h[i])); if (C < 0 && N < 0) C = A.shift(); W = A;
+    } else if (t.length > 1 && t.every(r => /^\d+[.)]?$/.test(digits(r[0])))) { Q = 1; C = 2; W = [3, 4, 5]; D = 6; } // عمود ترقيم
+    const lvl = s => /صعب/.test(s) ? 3 : /متوسط/.test(s) ? 2 : clamp(+digits(s || '') || 1, 1, 3);
+    return t.map(r => N >= 0 ? row({ q: r[Q], a: W.map(i => r[i]), c: +digits(r[N] || ''), d: lvl(r[D]) }) : row({ q: r[Q], a: [r[C], ...W.map(i => r[i])], c: 1, d: lvl(r[D]) })).filter(x => !blank(x));
+  }
+  async function readFile(f) {
+    const b = await f.arrayBuffer(), u = new Uint8Array(b); if (u[0] === 0x50 && u[1] === 0x4b) return fromCells(await xlsx(b)); if (u[0] === 0xd0 && u[1] === 0xcf) throw Error('xls');
+    let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(u); } catch (e) { t = new TextDecoder('windows-1256').decode(u); } if (u[0] === 0xff && u[1] === 0xfe) t = new TextDecoder('utf-16le').decode(u); if (t.trim()[0] === '[') return JSON.parse(t).map(row); return fromCells(cells(t));
+  }
+  const tsv = r => [['السؤال', 'الإجابة الصحيحة', 'إجابة خاطئة 1', 'إجابة خاطئة 2', 'إجابة خاطئة 3', 'الصعوبة'], ...r.map(x => [x.q, x.a[x.c - 1], ...x.a.filter((_, i) => i !== x.c - 1), x.d])].map(l => l.map(c => String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
+  return { get list() { return list; }, get rows() { return rows; }, set(r) { use(r.filter(x => !blank(x))); return save(); }, reset() { use(DEFAULT_QUESTIONS); save(); }, valid, blank, cells, fromCells, readFile, tsv, newRow: () => row(),
     /* ترتيب اللعب: السؤال الأول ثابت في أول جولة، والبقية عشوائية متدرجة الصعوبة، بلا تكرار حتى تنتهي المجموعة */
     order(first) { const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }; const rest = first ? list.slice(1) : list, o = [1, 2, 3].flatMap(d => sh(rest.filter(x => x.d === d))); return first ? [list[0], ...o] : o; } };
 })();
@@ -4930,7 +4958,7 @@ const UI = (() => {
     flash(c) { const e = $('#flash'); e.className = ''; void e.offsetWidth; e.className = c; }, wipe(on) { $('#wipe').classList.toggle('on', on); },
     end(win) { const bk = 'best-' + Game.diff, best = Math.max(+store.get(bk) || 0, Game.correct); store.set(bk, best); $('#end-title').textContent = win ? 'أكملت المتاهة!' : 'انتهت الفرص'; $('#sc-end').classList.toggle('win', win); $('#end-sub').textContent = win ? 'أجبت عن كل الأسئلة بنجاح.' : 'خطوة جيدة، والمحاولة القادمة أقوى.'; $('#end-stats').innerHTML = [['إجابات صحيحة', Game.correct + ' / ' + Game.order.length], ['محاولات خاطئة', Game.wrong], ['اصطدام بالوحوش', Game.hits], ['العملات', Game.coins], ['المستوى', DIFFICULTY[Game.diff].name], ['أفضل نتيجة', best]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join(''); show('end'); },
     escape() { if (cur === 'help' || cur === 'bank') return U.goBack(); if (cur === 'pause') return Game.pause(false); if (!cur) Game.pause(true); },
-    goBack() { show(back || 'start'); back = null; }, mute() { Sound.setMuted(!Sound.muted); store.set('muted', Sound.muted ? 1 : ''); sync(); }, zoom() { Game.zoom = (Game.zoom + 1) % 3; store.set('zoom', Game.zoom); clearTimeout(zt); const e = $('#hint'); e.textContent = ['كاميرا قريبة', 'كاميرا متوسطة', 'المتاهة كاملة'][Game.zoom]; e.classList.add('on'); zt = setTimeout(() => e.classList.remove('on'), 1100); }
+    goBack() { if (cur === 'bank') keep(); show(back || 'start'); back = null; }, mute() { Sound.setMuted(!Sound.muted); store.set('muted', Sound.muted ? 1 : ''); sync(); }, zoom() { Game.zoom = (Game.zoom + 1) % 3; store.set('zoom', Game.zoom); clearTimeout(zt); const e = $('#hint'); e.textContent = ['كاميرا قريبة', 'كاميرا متوسطة', 'المتاهة كاملة'][Game.zoom]; e.classList.add('on'); zt = setTimeout(() => e.classList.remove('on'), 1100); }
   };
   function sync() { document.body.classList.toggle('muted', Sound.muted || Sound.volume === 0); document.querySelectorAll('.vol').forEach(v => { v.value = Math.round(Sound.volume * 100); v.style.setProperty('--p', v.value + '%'); }); document.querySelectorAll('.mutelabel').forEach(e => e.textContent = Sound.muted ? 'تشغيل الصوت' : 'كتم الصوت'); }
   const setDiff = d => { if (!DIFFICULTY[d]) d = 'medium'; Game.diff = d; store.set('diff', d); document.querySelectorAll('#levels button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.d === d); }); };
@@ -4939,23 +4967,32 @@ const UI = (() => {
     start: () => Game.start(), again: () => Game.start(), resume: () => Game.pause(false), pause: () => Game.pause(!Game.paused), mute: () => U.mute(), zoom: () => U.zoom(), menu: () => { Sound.suspend(false); Game.menu(); },
     help: () => { back = cur; show('help'); }, back: () => U.goBack(), bank: () => { back = cur; openBank(); }, reload: () => location.reload(),
     full: async () => { try { const d = document; if (d.fullscreenElement || d.webkitFullscreenElement) await (d.exitFullscreen || d.webkitExitFullscreen).call(d); else { const e = d.documentElement; await (e.requestFullscreen || e.webkitRequestFullscreen).call(e); try { await screen.orientation.lock('landscape'); } catch (_) {} } } catch (e) { const h = $('#hint'); h.textContent = 'ملء الشاشة غير متاح هنا'; h.classList.add('on'); setTimeout(() => h.classList.remove('on'), 1500); } },
-    'q-new': () => { bank.push({ q: '', a: ['', '', '', ''], c: 1, d: 1 }); sel = bank.length - 1; drawBank(true); }, 'q-del': () => { bank.splice(sel, 1); sel = Math.max(0, sel - 1); drawBank(); msg('حُذف السؤال. اضغط «حفظ» لتثبيت التغيير.'); },
-    'q-save': () => { const bad = bank.findIndex(x => !Bank.valid(x)); if (!bank.length) return msg('أضف سؤالًا واحدًا على الأقل.', 1); if (bad >= 0) { sel = bad; drawBank(); return msg(`السؤال ${bad + 1} ناقص: يلزم نص السؤال وأربع إجابات.`, 1); } Bank.set(bank) ? msg(`حُفظت الأسئلة (${bank.length})، وتظهر عند بدء لعبة جديدة.`) : msg('تعذر الحفظ في هذا المتصفح، وستبقى الأسئلة حتى إغلاق الصفحة.', 1); Game.played = false; },
-    'q-reset': e => { if (!e.dataset.sure) { e.dataset.sure = 1; e.textContent = 'اضغط للتأكيد'; setTimeout(() => { delete e.dataset.sure; e.textContent = 'استعادة الأصل'; }, 2500); return; } Bank.reset(); bank = structuredClone(Bank.list); sel = 0; drawBank(); msg('عادت الأسئلة الأصلية.'); },
-    'q-import': () => { $('#bank-io').classList.toggle('open'); }, 'q-add': () => doImport(false), 'q-replace': () => doImport(true),
-    'q-copy': async () => { const t = JSON.stringify(bank, null, 1); try { await navigator.clipboard.writeText(t); msg('نُسخت كل الأسئلة. الصقها في ملف واحفظه نسخةً احتياطية.'); } catch (e) { $('#io-text').value = t; $('#bank-io').classList.add('open'); $('#io-text').select(); msg('انسخ النص الظاهر في المربع.'); } }
+    'q-new': () => addRow(), 'q-del': b => { const i = +b.closest('.qr').dataset.i; gone = { i, x: bank[i] }; bank.splice(i, 1); if (!bank.length) bank.push(Bank.newRow()); drawBank(); keep(); msg('حُذف السؤال.'); $('#q-undo').hidden = false; },
+    'q-undo': () => { if (!gone) return; bank.splice(gone.i, 0, gone.x); gone = null; drawBank(); keep(); },
+    'q-reset': e => { if (!e.dataset.sure) { e.dataset.sure = 1; e.textContent = 'اضغط للتأكيد'; setTimeout(() => { delete e.dataset.sure; e.textContent = 'استعادة الأصل'; }, 2500); return; } Bank.reset(); bank = structuredClone(Bank.rows); drawBank(); keep(); },
+    'q-add': () => doImport(false), 'q-replace': () => doImport(true), 'q-cancel': () => { pend = null; $('#bank-ask').hidden = true; },
+    'q-copy': async () => { try { await navigator.clipboard.writeText(Bank.tsv(bank.filter(x => !Bank.blank(x)))); msg('نُسخ الجدول. الصقه في إكسل لحفظه.'); } catch (e) { msg('تعذر النسخ في هذا المتصفح.', 1); } }
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; Sound.init(); Sound.click(); acts[b.dataset.act](b); if (!cur) b.blur(); });
   document.querySelectorAll('.vol').forEach(v => v.addEventListener('input', () => { Sound.init(); if (Sound.muted) Sound.setMuted(false); Sound.setVolume(v.value / 100); store.set('vol', v.value); sync(); }));
   /* ---------- محرر الأسئلة ---------- */
-  let bank = [], sel = 0; const msg = (t, bad) => { const m = $('#bank-msg'); m.textContent = t; m.className = bad ? 'bad' : ''; };
-  function openBank() { bank = structuredClone(Bank.list); sel = 0; msg(''); $('#bank-io').classList.remove('open'); drawBank(); show('bank'); }
-  function drawBank(focus) { $('#bank-count').textContent = bank.length; $('#bank-list').innerHTML = bank.map((x, i) => `<button type="button" data-i="${i}" class="${i === sel ? 'sel' : ''}${Bank.valid(x) ? '' : ' bad'}"><i>${i + 1}</i><span>${esc(x.q || 'سؤال جديد')}</span></button>`).join(''); const x = bank[sel], f = $('#bank-form'); f.hidden = !x; if (!x) return; $('#f-q').value = x.q; x.a.forEach((a, i) => { $('#f-a' + i).value = a; }); f.querySelectorAll('[name=f-c]').forEach((r, i) => r.checked = i === x.c - 1); $('#f-d').value = x.d; $('#bank-list .sel')?.scrollIntoView({ block: 'nearest' }); if (focus) $('#f-q').focus(); }
-  $('#bank-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel = +b.dataset.i; drawBank(); } });
-  $('#bank-form').addEventListener('input', () => { const x = bank[sel]; if (!x) return; x.q = $('#f-q').value; x.a = [0, 1, 2, 3].map(i => $('#f-a' + i).value); x.c = 1 + [...document.querySelectorAll('[name=f-c]')].findIndex(r => r.checked); x.d = +$('#f-d').value; const b = $('#bank-list .sel'); b.querySelector('span').textContent = x.q || 'سؤال جديد'; b.classList.toggle('bad', !Bank.valid(x)); });
-  $('#bank-form').addEventListener('submit', e => e.preventDefault());
-  $('#io-file').addEventListener('change', async e => { const f = e.target.files[0]; if (f) $('#io-text').value = await f.text(); e.target.value = ''; });
-  function doImport(replace) { const { ok, bad } = Bank.parse($('#io-text').value); if (!ok.length) return msg('لم أجد أسئلة مكتملة. راجع طريقة الكتابة في المثال.', 1); bank = replace ? ok : bank.concat(ok); sel = replace ? 0 : bank.length - ok.length; $('#io-text').value = ''; $('#bank-io').classList.remove('open'); drawBank(); msg(`أُضيفت الأسئلة المكتملة (${ok.length})${bad.length ? `، وتُركت الناقصة (${bad.length})` : ''}. اضغط «حفظ».`); }
+  let bank = [], gone = null, pend = null, kt; const msg = (t, bad) => { const m = $('#bank-msg'); m.textContent = t; m.className = bad ? 'bad' : ''; $('#q-undo').hidden = true; }, body = $('#qbody');
+  const HEAD = ['السؤال', 'الإجابة الصحيحة', 'إجابة خاطئة 1', 'إجابة خاطئة 2', 'إجابة خاطئة 3'];
+  const slot = (x, k) => k === 1 ? x.c - 1 : [0, 1, 2, 3].filter(i => i !== x.c - 1)[k - 2], getC = (x, k) => k ? x.a[slot(x, k)] : x.q, setC = (x, k, v) => { if (k) x.a[slot(x, k)] = v; else x.q = v; };
+  function openBank() { bank = structuredClone(Bank.rows); gone = pend = null; $('#bank-ask').hidden = true; show('bank'); drawBank(); status(); body.parentNode.scrollTop = 0; }
+  const rowHTML = (x, i) => `<div class="qr" data-i="${i}"><i>${i + 1}</i>${HEAD.map((h, k) => `<textarea rows="1" data-k="${k}" class="k${k}" aria-label="${h}، سطر ${i + 1}" placeholder="${h}">${esc(getC(x, k))}</textarea>`).join('')}<select aria-label="الصعوبة، سطر ${i + 1}">${['سهل', 'متوسط', 'صعب'].map((t, k) => `<option value="${k + 1}"${x.d === k + 1 ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="del" data-act="q-del" aria-label="حذف السؤال ${i + 1}" title="حذف"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div>`;
+  function fit(list) { list.forEach(t => { t.style.height = 'auto'; }); const h = list.map(t => t.scrollHeight); list.forEach((t, i) => { t.style.height = h[i] + 4 + 'px'; }); }
+  const mark = r => { const x = bank[+r.dataset.i], e = Bank.blank(x); r.querySelectorAll('textarea').forEach(t => t.classList.toggle('need', !e && !t.value.trim())); };
+  function drawBank() { body.innerHTML = bank.map(rowHTML).join(''); body.querySelectorAll('.qr').forEach(mark); fit([...body.querySelectorAll('textarea')]); }
+  function addRow() { bank.push(Bank.newRow()); body.insertAdjacentHTML('beforeend', rowHTML(bank.at(-1), bank.length - 1)); const r = body.lastElementChild; fit([...r.querySelectorAll('textarea')]); r.scrollIntoView({ block: 'nearest' }); r.querySelector('textarea').focus(); status(); }
+  function status() { const n = bank.filter(x => !Bank.blank(x)).length, ok = bank.filter(Bank.valid).length; $('#bank-count').textContent = ok; msg(!ok ? 'أكمل سؤالًا واحدًا على الأقل، وحتى ذلك الحين تُستخدم الأسئلة الأصلية.' : n > ok ? `محفوظ تلقائيًا. أسطر ناقصة لن تظهر في اللعبة: ${n - ok}` : 'محفوظ تلقائيًا. تظهر التعديلات عند بدء لعبة جديدة.', n > ok || !ok); }
+  function keep() { clearTimeout(kt); const ok = Bank.set(bank); Game.played = false; status(); if (!ok) msg('تعذر الحفظ في هذا المتصفح، وستبقى الأسئلة حتى إغلاق الصفحة.', 1); }
+  body.addEventListener('input', e => { const r = e.target.closest('.qr'), x = bank[+r.dataset.i]; if (e.target.tagName === 'SELECT') x.d = +e.target.value; else { setC(x, +e.target.dataset.k, e.target.value.replace(/\s*\n\s*/g, ' ')); fit([e.target]); mark(r); } clearTimeout(kt); kt = setTimeout(keep, 350); });
+  body.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'TEXTAREA') return; e.preventDefault(); const all = [...body.querySelectorAll('textarea')], n = all[all.indexOf(e.target) + 1]; if (n) n.focus(); else addRow(); }); // Enter ينتقل للخانة التالية
+  body.addEventListener('paste', e => { const t = e.clipboardData?.getData('text/plain') || ''; if (!t.includes('\t') || e.target.tagName !== 'TEXTAREA') return; e.preventDefault(); const i0 = +e.target.closest('.qr').dataset.i, k0 = +e.target.dataset.k, g = Bank.cells(t); // لصق جدول من إكسل
+    if (!k0 && g[0].length > 4) { const n = Bank.fromCells(g); bank.splice(i0, Bank.blank(bank[i0]) ? 1 : 0, ...n); } else g.forEach((r, a) => { const x = bank[i0 + a] ||= Bank.newRow(); r.forEach((v, b) => { if (k0 + b < 5) setC(x, k0 + b, v.trim()); }); }); drawBank(); keep(); });
+  $('#io-file').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { pend = await Bank.readFile(f); } catch (er) { pend = null; return msg(er.message === 'xls' ? 'هذا ملف إكسل بالصيغة القديمة xls. احفظه بصيغة xlsx ثم أدرجه.' : 'تعذرت قراءة الملف. استخدم ملف إكسل xlsx أو CSV.', 1); } if (!pend.length) { pend = null; return msg('لم أجد أسئلة في الورقة الأولى من الملف.', 1); } $('#ask-n').textContent = `عدد الأسئلة في الملف: ${pend.length}`; $('#bank-ask').hidden = false; });
+  function doImport(replace) { if (!pend) return; const old = bank.filter(x => !Bank.blank(x)), at = replace ? 0 : old.length; bank = replace ? pend : old.concat(pend); pend = gone = null; $('#bank-ask').hidden = true; drawBank(); keep(); body.children[at]?.scrollIntoView({ block: 'start' }); }
   U.init = () => { Sound.setVolume((store.get('vol') ?? 80) / 100); setDiff(store.get('diff')); if (store.get('muted')) Sound.setMuted(true); sync(); };
   return U;
 })();
