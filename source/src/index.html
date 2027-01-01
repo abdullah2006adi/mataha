@@ -160,6 +160,7 @@ svg{display:block}
 #sc-bank .panel{width:min(98cqw,1500px);height:98cqh}
 .qt{flex:1;min-height:0;overflow:auto;background:#fff1cf;border-radius:12px;box-shadow:inset 0 0 0 3px #c98f46;padding:0 8px 6px;overscroll-behavior:contain}
 .qh,.qr{display:grid;grid-template-columns:30px minmax(0,2.1fr) repeat(4,minmax(0,1fr)) 84px 40px;gap:6px;align-items:center;min-width:740px}
+#sc-bank footer{flex-wrap:nowrap}#sc-bank footer .btn{flex:none}
 .qh{position:sticky;top:0;z-index:1;background:#8f551c;color:#fff3d6;font-size:14px;margin:0 -8px 6px;padding:7px 8px;text-align:center}
 .qh .ok{color:#b9ff9c}
 .qr{padding:4px 0;border-bottom:1px solid #e6c88f;color:#3a1c08}
@@ -170,8 +171,7 @@ svg{display:block}
 .qr textarea::placeholder{color:#a98a5c;font-weight:400}
 .qr select{padding:4px 2px;text-align:center}
 .del{width:40px;height:40px;border:0;border-radius:10px;background:none;color:#b5392a;display:grid;place-items:center;cursor:pointer;padding:0}.del:hover{background:#ffd9cf}.del svg{width:18px}
-.plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-width:740px;min-height:44px;margin-top:9px;position:sticky;bottom:6px;box-shadow:0 0 0 6px #fff1cf;border:2.5px dashed #b07a34;border-radius:12px;background:#ffe3a3;color:#5a3110;font:900 17px/1 Cairo,Tahoma,sans-serif;cursor:pointer}.plus:hover{background:#ffd77f}
-.plus svg{width:26px;height:26px}
+#sc-bank .plus{display:flex;align-items:center;gap:7px}.plus svg{width:22px;height:22px}
 #bank-ask{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#2b1608e0;border-radius:12px;padding:8px 12px}
 @media(pointer:coarse){.qr textarea,.qr select{font-size:16px}}
 #bank-msg{flex:1;min-width:120px;font-size:14px;color:#eaffcf;-webkit-text-stroke:.16em #3a1a05;paint-order:stroke fill}#bank-msg.bad{color:#ffc4b4}
@@ -194,8 +194,8 @@ svg{display:block}
 <section class="screen" id="sc-end"><div class="panel"><h2 id="end-title"></h2><p id="end-sub"></p><div id="end-stats"></div><div class="row"><button class="btn go" data-act="again" data-focus>إعادة اللعب</button><button class="btn" data-act="menu">الشاشة الرئيسية</button></div></div></section>
 <section class="screen dim" id="sc-bank"><div class="panel"><header><h2>بنك الأسئلة (<span id="bank-count"></span>)</h2><label class="btn go" for="io-file" title="الأعمدة بالترتيب: السؤال، الصحيحة، ثلاث إجابات خاطئة">إدراج من إكسل</label><input type="file" id="io-file" accept=".xlsx,.xls,.csv,.tsv,.txt,.json" hidden><button class="btn" data-act="q-copy">نسخ الجدول</button><button class="btn" data-act="q-reset">استعادة الأصل</button></header>
 <div id="bank-ask" hidden><span id="ask-n"></span><button class="btn go" data-act="q-add">إضافة إلى الموجود</button><button class="btn" data-act="q-replace">استبدال الكل</button><button class="btn" data-act="q-cancel">إلغاء</button></div>
-<div class="qt"><div class="qh"><span>م</span><span>السؤال</span><span class="ok">الإجابة الصحيحة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>الصعوبة</span><span></span></div><div id="qbody"></div><button type="button" class="plus" data-act="q-new" aria-label="إضافة سؤال جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>سؤال جديد</button></div>
-<footer><div id="bank-msg" role="status"></div><button class="btn" id="q-undo" data-act="q-undo" hidden>تراجع</button><button class="btn go" data-act="back">تم</button></footer></div></section>
+<div class="qt"><div class="qh"><span>م</span><span>السؤال</span><span class="ok">الإجابة الصحيحة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>إجابة خاطئة</span><span>الصعوبة</span><span></span></div><div id="qbody"></div></div>
+<footer><button type="button" class="btn plus" data-act="q-new" aria-label="إضافة سؤال جديد"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>سؤال جديد</button><div id="bank-msg" role="status"></div><button class="btn" id="q-undo" data-act="q-undo" hidden>تراجع</button><button class="btn go" data-act="back">تم</button></footer></div></section>
 <div id="load"><strong>جاوب أو ياكلونك!</strong><div id="bar"><i></i></div></div>
 <div id="fatal" hidden><p></p><button class="btn go" data-act="reload">إعادة التحميل</button></div>
 </div>
